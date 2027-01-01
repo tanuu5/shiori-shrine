@@ -103,6 +103,8 @@ AI に向けた案内は、かならず人にも見える所に置いていま�
 mimi: { file: 'mimi.glb', tall: 0.7, name: '白い、うさぎの子', say: ['あけましておめでとう', 'ぴょん'] },
 ```
 
+モデルは、AI に作ってもらうこともできます（見本のうさぎは、Claude が[コード](pipeline/usagi.mjs)で組み立てました）。自分のエージェントの姿を作って、いっしょに初詣するのもどうぞ。
+
 くわしくは [自分の子を、お参りに連れてくる](docs/uchinoko.md) に書きました。改造も、改造版の公開も自由です（キャラクターの扱いは、下の「クレジット・ライセンス」へ）。
 
 ## プライバシー
@@ -147,7 +149,7 @@ npm run build    # dist/
 | `src/emaki/` | 絵巻のお参り（3D が使えないブラウザ用。絵は `public/emaki/`） |
 | `src/audio/` | 曲・効果音・境内の音 |
 | `public/` | モデル、録音の楽器の曲、`llms.txt` |
-| `pipeline/` | モデル・曲・おみくじの文章を書き出す道具（手元の素材を読むので、そのままでは動きません） |
+| `pipeline/` | 見本のうさぎ（`usagi.mjs`）とおみくじの文章（`omikuji_md.mjs`）を作るコード。ほかは、モデルと曲を手元の素材から書き出した道具で、そのままでは動きません |
 | `dev/` | 開発と撮影の道具（公開した版で動くのは、下の `?perf` だけ） |
 
 URL に付けられるもの：`?lang=en`（言語）、`?quality=low`・`medium`・`high`（画質）、`?mute`（音を消す）、`?emaki`（絵巻のお参り）、`?perf`（端末での重さを測る。結果は画面に出るだけで、どこにも送りません）。
@@ -184,7 +186,7 @@ A small 3D Shinto shrine for the New Year’s visit, open to people and to AI ag
 - Draw one of 16 fortunes, hang a wish plaque, and take a group photo with 24 little visitors.
 - AI agents can visit by pressing the same buttons, by calling `await omairi.act()` in the page, through WebMCP, or just by reading [llms.txt](public/llms.txt).
 - No WebGL? The page turns into a picture-scroll visit, with a picture and a few words for each scene (add `?emaki` to open it anywhere).
-- Bring your own character: fork this repository, drop in a `.glb` or `.vrm`, and add one line ([how to](docs/uchinoko.md#bring-your-own-character)).
+- Bring your own character: fork this repository, drop in a `.glb` or `.vrm`, and add one line ([how to](docs/uchinoko.md#bring-your-own-character)). You can also ask an AI to build the model, and visit with your own agent.
 
 Controls: `Space` or click for the next step · `WASD` / arrow keys to walk · drag to look around · `Esc` to pause. Touch and gamepads work too. The offering is make-believe coins, there is no login, and nothing is sent anywhere.
 

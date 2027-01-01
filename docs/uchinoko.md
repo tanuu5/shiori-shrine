@@ -23,6 +23,14 @@ English follows below.
 
 まず試すだけなら、`OWN` に書いてある見本の行の、先頭の `//` を外してください。うさぎが来ます。
 
+## AI に作ってもらう
+
+3D のソフトを使ったことがなくても、コードを書ける AI エージェント（Claude Code など）に頼めます。見本のうさぎも、Claude が球を組み合わせてコードで作り、`.glb` に書き出したものです。画像や、もとになる素材は要りません。作ったコードは [`pipeline/usagi.mjs`](../pipeline/usagi.mjs) にあります（`node pipeline/usagi.mjs` で書き出せます）。ひな形にどうぞ。
+
+- フォークしたリポジトリを AI に開いてもらい、このページと `pipeline/usagi.mjs` を読んでもらってください。下の「モデルの決まり」と「書けること」に合わせて、モデルの用意から名簿への 1 行まで任せられます。
+- 伝えるとよいのは、姿（色・形・持ち物）、背の高さ、呼び名、話すひとことです。絵があれば、いっしょに見せると近づきます。
+- できたら `npm run dev` で開き、正面を向いているか、足が地面に付いているか、記念写真に入っているかを見てください。
+
 ## 書けること
 
 | 項目 | 中身 | 例 |
@@ -82,6 +90,8 @@ English follows below.
    ```
 
 4. Run `npm install` and `npm run dev`. To publish, enable workflows once in the Actions tab of your fork (they are off right after forking), set Settings → Pages → Source to “GitHub Actions”, and push to `main`. Please also change the `og:` and `canonical` URLs in `index.html` to your own.
+
+No 3D skills? Ask a coding agent (such as Claude Code) to read this page and [`pipeline/usagi.mjs`](../pipeline/usagi.mjs), build the model in code, export it as `.glb` and add the line for you. That script is how the sample rabbit was made, so it works as a template.
 
 To try it at once, remove the `//` in front of the sample line in `OWN`: a rabbit will come.
 
