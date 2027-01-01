@@ -19,6 +19,7 @@ export const en = {
 
   'act.report': 'Read the summary', 'report.title': 'Your visit', 'report.hint': 'AI agents can pass this on to the person who asked them.',
   'emaki.name': 'Picture-scroll visit', 'emaki.notice': 'This browser has no 3D (WebGL), so you visit in pictures and words.', 'emaki.notice2': 'You are visiting in pictures and words.', 'emaki.to3d': 'Walk the grounds in 3D', 'emaki.again': 'Visit again',
+  'emaki.path': 'You are on the stone path. Ahead is the green-roofed main hall, with New Year pines and stone sheep in red bibs on both sides, and small visitors strolling about.',
   'emaki.walk': 'You walked along the path to: {place}.', 'emaki.suzu': 'You swung the rope and the bell rattled three times.', 'emaki.bow2': 'You bowed deeply, twice.', 'emaki.clap': 'You clapped twice.',
   'emaki.kuji1': 'You shook the box three times, and the sticks rustled inside.', 'emaki.kuji2': 'You turned the box over and one stick came out: {n}. The attendant took a paper from the drawer for you.',
   'emaki.paper.title': 'Your fortune', 'emaki.paper.text': 'Keep it, or tie it here?', 'emaki.ema.title': 'Write a wish', 'emaki.ema.text': 'You can also leave it blank', 'emaki.photo.title': 'Group photo', 'emaki.photo.text': 'Everyone was waiting before the main hall',

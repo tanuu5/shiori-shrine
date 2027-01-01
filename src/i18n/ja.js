@@ -20,6 +20,7 @@ export const ja = {
   'act.report': 'まとめを読む', 'report.title': 'お参りのまとめ', 'report.hint': 'AI エージェントの方は、このまま、頼んだ人に伝えられます。',
   // 絵巻のお参り（3D が使えないブラウザー用。src/emaki/）
   'emaki.name': '絵巻のお参り', 'emaki.notice': 'このブラウザーでは 3D（WebGL）が使えないので、絵と文章の「絵巻」でお参りします。', 'emaki.notice2': '絵と文章の「絵巻」で、お参りしています。', 'emaki.to3d': '3D の境内を歩く', 'emaki.again': 'もう一度、はじめから',
+  'emaki.path': '参道です。石だたみの先に、緑の屋根の拝殿。両わきに、門松と、赤い前かけのひつじの石像がならび、小さな参拝客たちが、思い思いに歩いています。',
   'emaki.walk': '参道を歩いて、{place}まで来ました。', 'emaki.suzu': '緒をゆらすと、鈴が、がらん、がらん、がらん、と鳴りました。', 'emaki.bow2': '深く、二回、おじぎをしました。', 'emaki.clap': 'ぱん、ぱん、と二回、手を打ちました。',
   'emaki.kuji1': '箱を三回ふりました。中で、棒が、しゃらりと鳴りました。', 'emaki.kuji2': '箱をさかさまにすると、棒が一本、出てきました。{n}です。授与所の子が、引き出しから紙を出してくれました。',
   'emaki.paper.title': 'おみくじ', 'emaki.paper.text': '持ち帰りますか、結んでいきますか？', 'emaki.ema.title': '願いごとを書く', 'emaki.ema.text': '書かなくても、大丈夫です', 'emaki.photo.title': '記念写真', 'emaki.photo.text': 'みんなが、拝殿の前で待っていました',

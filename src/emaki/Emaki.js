@@ -39,7 +39,7 @@ const FLOW = [
   { id: 'torii', pic: 'torii', alt: 'see.title', see: 'see.title', key: 'rite.torii', act: 'act.bow', after: () => { V.done.torii = true; say('note.rite.torii'); say('toast.torii'); meet('jolly'); } },
   { ...water(1, 'temizuya', 'act.take', 'see.temizu'), id: 'temizu', see: 'see.temizu' }, water(2, 'temizu1', 'act.pour', 'note.rite.temizu1'), water(3, 'temizu2', 'act.pour', 'note.rite.temizu2'), water(4, 'temizu3', 'act.receive', 'note.rite.temizu3'), water(5, 'temizu4', 'act.rinse', 'note.rite.temizu4'), water(6, 'temizu5', 'act.pour', 'note.rite.temizu5'),
   { ...water(7, 'temizu2', 'act.stand', 'note.rite.temizu6'), after: () => { V.done.temizu = true; say('note.rite.temizu7'); say('toast.temizu'); } },
-  { pic: 'path', alt: 'see.sando', see: 'see.sando', key: 'go.haiden', act: 'act.go', after: () => { meet('clawd'); } },
+  { pic: 'path', alt: 'emaki.path', see: 'emaki.path', key: 'go.haiden', act: 'act.go', after: () => { meet('clawd'); } },
   { id: 'haiden', pic: 'hitsuji', alt: 'see.haiden', see: 'see.haiden', key: 'rite.saisen', no: 1, choose: () => COINS.map((v) => ({ v, label: t('coin.label', { coin: t('coin.' + v), note: t(`coin.${v}.note`) }) })), after: (v) => { V.coin = v; say('note.saisen', () => ({ coin: coinName() })); } },
   { pic: () => 'coin' + V.coin, alt: 'note.saisen', key: 'rite.saisen2', act: 'act.toss', no: 1, after: () => { V.done.saisen = true; say('note.rite.saisen2'); } },
   { pic: 'suzu', alt: 'rite.suzu.text', key: 'rite.suzu', act: 'act.ring', no: 2, after: () => { V.done.suzu = true; say('emaki.suzu'); } },
@@ -72,7 +72,7 @@ const button = (v, text, cls = '') => { const b = el('button', cls, text); b.typ
 
 async function draw(focus = false) {
   const s = FLOW[V.at], my = ++drawn, q = (c) => root.querySelector(c), lines = V.tell.map((f) => f());
-  q('.name').textContent = t('game.title'); q('.way').textContent = t('emaki.name'); q('.notice').textContent = root.dataset.forced ? t('emaki.notice2') : `${ja['emaki.notice']} / ${en['emaki.notice']}`;
+  document.title = t('game.title'); q('.name').textContent = t('game.title'); q('.way').textContent = t('emaki.name'); q('.notice').textContent = root.dataset.forced ? t('emaki.notice2') : `${ja['emaki.notice']} / ${en['emaki.notice']}`;
   q('.lang').textContent = getLang() === 'en' ? '日本語' : 'English'; q('.to3d').textContent = t('emaki.to3d'); q('.guide').textContent = t('agent.link'); q('.src').textContent = t('about.link'); q('.fan').textContent = hasFans() ? t('title.fan') : '';
   q('.who').textContent = V.visitor ? t('agent.pillName', { name: V.visitor }) : '';
   const ol = q('.steps'); ol.textContent = ''; for (const k of STEPS) ol.append(el('li', V.done[k] ? 'done' : '', t('step.' + k)));
@@ -153,5 +153,5 @@ export async function startEmaki({ loading, forced = false }) {
   root.addEventListener('click', (e) => { const b = e.target.closest('.controls button'); if (b) click(b); });
   root.querySelector('.lang').addEventListener('click', () => { settings.lang = getLang() === 'en' ? 'ja' : 'en'; saveSettings(); setLang(settings.lang); });
   root.addEventListener('input', (e) => { if (e.target.matches('textarea')) V.draft.text = e.target.value; else if (e.target.matches('input')) V.draft.name = e.target.value; });
-  onLangChange(() => draw()); document.title = t('game.title'); document.body.classList.add('emaki'); document.body.append(root); await draw(); loading?.remove(); offer();
+  onLangChange(() => draw()); document.body.classList.add('emaki'); document.body.append(root); await draw(); loading?.remove(); offer();
 }

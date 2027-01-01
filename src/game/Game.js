@@ -115,7 +115,7 @@ export class Game {
   }
   /** お参りのまとめを、画面で読む（JavaScript を動かせない AI エージェントも、ここから写せる） */
   openReport() {
-    const d = this.save.data; this.screens.modals.report.querySelector('.text').textContent = reportText({ visitor: this.visitor || (this.done.ema && d.ema?.name) || '', done: this.done, coin: this.offered ? t('coin.' + this.offered) : '', fortune: d.fortune, ema: d.ema }); this.screens.open('report'); this.audio.sfx('paper');
+    const d = this.save.data; this.screens.modals.report.querySelector('.text').textContent = reportText({ visitor: this.visitor, done: this.done, coin: this.offered ? t('coin.' + this.offered) : '', fortune: d.fortune, ema: d.ema }); this.screens.open('report'); this.audio.sfx('paper');
   }
   /** AI に代参を頼む文を、コピーする */
   async copyAsk(b) {

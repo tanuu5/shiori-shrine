@@ -4,7 +4,7 @@ import './theme.css'; // 見た目（作品ごとに書き換える）
 import { Renderer } from './core/Renderer.js';
 import { Input } from './core/Input.js';
 import { settings, effective, overrides, saveSettings } from './core/settings.js';
-import { setLang, applyDom, t, missingKeys } from './core/i18n.js';
+import { setLang, onLangChange, applyDom, t, missingKeys } from './core/i18n.js';
 import { GameAudio } from './audio/Audio.js';
 import { Screens } from './ui/Screens.js';
 import { MenuNav } from './ui/MenuNav.js';
@@ -27,7 +27,8 @@ const app = document.getElementById('app');
 const ui = document.getElementById('ui');
 const loading = document.getElementById('loading');
 
-setLang(effective.lang);
+const retitle = () => { document.title = t('game.title'); };   // タブの題も、画面の言語に合わせる
+onLangChange(retitle); setLang(effective.lang);
 preventZoom();
 // 見えている画面の高さ。iPhone の Safari の 100vh は、アドレスバーのぶんだけ、見えている範囲より大きい
 const fitHeight = () => document.documentElement.style.setProperty('--h', `${innerHeight}px`);
