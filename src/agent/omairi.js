@@ -15,7 +15,7 @@ import { STEPS } from '../ui/Guide.js';
 import { SPOTS } from '../game/Game.js';
 import { PLACES as AT } from '../world/precinct.js';
 import { fortuneText } from '../game/fortune.js';
-import { today } from '../game/frame.js';
+import { reportText } from './report.js';
 import { ja } from '../i18n/ja.js';
 import { en } from '../i18n/en.js';
 
@@ -136,27 +136,26 @@ export function installOmairi(game) {
     return tell(t('note.greet', { who: who(q.p) }), next());
   }
 
-  async function report() {
-    const d = game.done, F = d.omikuji && game.save.data.fortune, E = d.ema && game.save.data.ema, L = [t('game.title') + (getLang() === 'en' ? ', ' : '　') + today()];
-    L.push(t('agent.r.who', { name: visitor || t('agent.anon') }));
-    const a = STEPS.filter((s) => d[s] && s !== 'omikuji' && s !== 'photo'); L.push(a.length ? t('agent.r.steps', { list: a.map((s) => (s === 'saisen' && coin() ? t('agent.coin', { step: t('step.saisen'), coin: coin() }) : t('step.' + s))).join(sep()) }) : t('agent.r.none'));
-    if (F) L.push(t(F.tied ? 'agent.r.tied' : 'agent.r.kept'), fortuneText(F.n, getLang() === 'en')); if (E) L.push(t('agent.r.ema', { text: E.text + (E.name ? ` — ${E.name}` : '') })); if (d.photo) L.push(t('agent.r.photo'));
-    return L.join('\n');
-  }
+  const report = async () => reportText({ visitor, done: game.done, coin: coin(), fortune: game.save.data.fortune, ema: game.save.data.ema });
 
   const api = {
     help: () => t('agent.help'),
     look: turn(async () => tell(scene(true), people(), paper(), steps(), next())),
     act: turn(act), visit: turn(visit), greet: turn(greet), report: turn(report),
     leave: turn(async () => { if (game.state === 'paused') game.resume(); const f0 = game.frame, n = game.suggestion(); if (game.state === 'walk' && G.now?.skip) { game.leave(); return tell(t('note.skip', { place: t('place.' + n) }), next()); } if (game.state !== 'rite' || game.script.name === 'opening') return next(); game.leave(); return tell(t('note.leave'), await after(f0), scene(), next()); }),
-    sign: turn(async (name) => { visitor = String(name ?? '').trim().slice(0, 16); if (visitor) G.agent(t('agent.pillName', { name: visitor })); return visitor ? t('note.sign', { name: visitor }) : t('agent.noName'); }),
+    sign: turn(async (name) => { visitor = game.visitor = String(name ?? '').trim().slice(0, 16); if (visitor) G.agent(t('agent.pillName', { name: visitor })); return visitor ? t('note.sign', { name: visitor }) : t('agent.noName'); }),
   };
   // 人が自分でさわったら、「AI がお参りしています」の札はしまう（また呼ばれたら出す）
   for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => G.agent(null), { passive: true });
   window.omairi = Object.freeze(api);
   console.info(t('agent.console'));
 
-  // ---- WebMCP（ページの機能を、AI エージェントが道具として呼べるブラウザーの仕組み。2027 年 1 月の時点では、Chrome で試験中）。無いブラウザーでは、何もしない
+  offerTools(api);
+  return api;
+}
+
+/** WebMCP（ページの機能を、AI エージェントが道具として呼べるブラウザーの仕組み。2027 年 1 月の時点では、Chrome で試験中）。無いブラウザーでは、何もしない。絵巻のお参りでも使う */
+export function offerTools(api) {
   const mcp = document.modelContext || navigator.modelContext;
   if (mcp?.registerTool) {
     const none = { type: 'object', properties: {} }, str = (k) => ({ type: 'string', description: t(k) });
@@ -168,5 +167,4 @@ export function installOmairi(game) {
     ];
     (async () => { for (const x of tools) await mcp.registerTool(x); })().catch((e) => console.info('WebMCP:', e?.message || e));
   }
-  return api;
 }

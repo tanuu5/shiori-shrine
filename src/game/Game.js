@@ -5,7 +5,7 @@ import { clamp, damp } from '../core/math.js';
 import { events } from '../core/events.js';
 import { createStore } from '../core/save.js';
 import { asset } from '../core/assets.js';
-import { t } from '../core/i18n.js';
+import { t, getLang } from '../core/i18n.js';
 import { lights } from '../world/shrine.js';
 import { buildPrecinct, PLACES, freeAt, gapAt, floorAt } from '../world/precinct.js';
 import { loadFigure } from '../shiori/figure.js';
@@ -13,6 +13,7 @@ import { loadCast } from '../cast/Cast.js';
 import { Crowd } from '../cast/Crowd.js';
 import { linesOf, voiceOf } from '../cast/roster.js';
 import { aboutHtml, fillAbout } from '../ui/about.js';
+import { reportText, copyText } from '../agent/report.js';
 import { slowScript } from '../core/pace.js';
 import { Player } from './Player.js';
 import { Script } from './Script.js';
@@ -98,6 +99,7 @@ export class Game {
     { const m = s.modals.kuji, fit = () => m.style.setProperty('--below', `${m.querySelector('.btns').offsetHeight + (m.querySelector('.gloss').offsetHeight || -12) + 24}px`), R = new ResizeObserver(fit); R.observe(m.querySelector('.btns')); R.observe(m.querySelector('.gloss')); }
     s.addModal('ema', `<section id="m-ema" class="modal hidden"><div class="card ema"><h2 data-i18n="ema.title">${t('ema.title')}</h2><canvas class="view" width="384" height="272"></canvas><textarea rows="2" maxlength="40" data-i18n-placeholder="ema.ph" placeholder="${t('ema.ph')}"></textarea><input type="text" maxlength="12" data-i18n-placeholder="ema.name" placeholder="${t('ema.name')}"><p data-i18n="ema.hint">${t('ema.hint')}</p><div class="btns">${b('ema.write', 'ema.write', 'main')}${b('ema.cancel', 'ema.cancel')}</div></div></section>`);
     s.addModal('about', aboutHtml());
+    s.addModal('report', `<section id="m-report" class="modal hidden"><div class="card report" data-scroll><h2 data-i18n="report.title">${t('report.title')}</h2><pre class="text"></pre><p data-i18n="report.hint">${t('report.hint')}</p><div class="btns"><button data-act="report.copy" class="main" data-i18n="agent.copy.short">${t('agent.copy.short')}</button>${b('back', 'ui.close')}</div></div></section>`);
     s.addModal('agent', `<section id="m-agent" class="modal hidden"><div class="card agent" data-scroll><h2 data-i18n="agent.title">${t('agent.title')}</h2>${['lead', 'daisan', 'how1', 'how2', 'how3', 'safe'].map((k) => `<p class="${k}" data-i18n="agent.${k}">${t('agent.' + k)}</p>`).join('')}<a href="./llms.txt" target="_blank" rel="noopener" data-i18n="agent.link">${t('agent.link')}</a><h3 data-i18n="agent.ask">${t('agent.ask')}</h3><textarea class="ask" rows="3" readonly></textarea><div class="btns">${b('agent.copy', 'agent.copy', 'main')}${b('back', 'ui.close')}</div></div></section>`);
     s.addModal('photo', `<section id="m-photo" class="modal hidden"><div class="card photo"><div class="print"></div><div class="btns">${b2('photo.save', 'kuji.save', 'main')}${b('photo.again', 'photo.again')}${b('photo.end', 'photo.end')}</div></div></section>`);
   }
@@ -106,14 +108,18 @@ export class Game {
     if (act === 'fortune') { const f = this.save.data.fortune; if (f) showPaper(this, f.n, { own: true }); return; }
     if (act === 'leave') { this.resume(); this.leave(); return; }
     if (act === 'about') { fillAbout(this.screens.modals.about); this.screens.open('about'); return; }
-    if (act === 'agent') { const u = location.href.split(/[?#]/)[0], a = this.screens.modals.agent.querySelector('.ask'); a.value = t('agent.request', { url: u, llms: new URL('llms.txt', u).href }); this.screens.open('agent'); a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 2}px`; return; }
+    if (act === 'report.copy') { const p = this.screens.modals.report.querySelector('.text'); copyText(p.textContent, p).then((ok) => { el.textContent = t(ok ? 'agent.copied' : 'agent.copyFail'); }); return; }
+    if (act === 'agent') { const u = location.href.split(/[?#]/)[0], a = this.screens.modals.agent.querySelector('.ask'); a.value = t('agent.request', { url: `${u}?lang=${getLang()}`, llms: new URL('llms.txt', u).href }); this.screens.open('agent'); a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 2}px`; return; }
     if (act === 'agent.copy') { this.copyAsk(el); return; }
     if (this.choose) this.pick(act); else if (act === 'kuji.save') savePaper(this, +el.closest('[data-n]').dataset.n);
   }
+  /** お参りのまとめを、画面で読む（JavaScript を動かせない AI エージェントも、ここから写せる） */
+  openReport() {
+    const d = this.save.data; this.screens.modals.report.querySelector('.text').textContent = reportText({ visitor: this.visitor || (this.done.ema && d.ema?.name) || '', done: this.done, coin: this.offered ? t('coin.' + this.offered) : '', fortune: d.fortune, ema: d.ema }); this.screens.open('report'); this.audio.sfx('paper');
+  }
   /** AI に代参を頼む文を、コピーする */
   async copyAsk(b) {
-    const a = this.screens.modals.agent.querySelector('.ask'); let ok = true;
-    try { await navigator.clipboard.writeText(a.value); } catch { a.focus(); a.select(); ok = document.execCommand?.('copy') ?? false; }   // https でない所では clipboard が使えない
+    const a = this.screens.modals.agent.querySelector('.ask'), ok = await copyText(a.value, a);
     b.textContent = t(ok ? 'agent.copied' : 'agent.copyFail'); setTimeout(() => { b.textContent = t('agent.copy'); }, 2600);
   }
   /** 選んだ（お賽銭・写真・紙のボタン）。押したぶんは、次の所作に持ちこさない */
@@ -232,7 +238,7 @@ export class Game {
     const n = this.suggestion(), d = this.done;
     this.guide.next(n === 'haiden' ? (!d.saisen ? 'saisen' : !d.suzu ? 'suzu' : 'hairei') : n === 'juyosho' ? 'omikuji' : n);
     const h = this.here; this.shown = this.target;
-    if (h) this.card({ key: 'here.' + h, act: 'act.here' }); else if (n) this.card({ key: 'go.' + n, act: 'act.go', skip: n === 'ema' || n === 'photo' }); else this.card({ key: 'go.free' });
+    if (h) this.card({ key: 'here.' + h, act: 'act.here' }); else if (n) this.card({ key: 'go.' + n, act: 'act.go', skip: n === 'ema' || n === 'photo' }); else this.card({ key: 'go.free', act: 'act.report' });
   }
 
   greet(p) {
@@ -304,14 +310,15 @@ export class Game {
   }
   update_walk(dt) {
     const { input, player: p } = this;
+    if (this.screens.top) { if (input.menu.back || input.menu.start || input.pressed('pause')) { this.screens.back(); this.audio.sfx('ui_back'); } p.step(dt); return; }   // まとめを読んでいるあいだ
     if (input.pressed('pause') || input.menu.start) { this.pause(); return; }
     if (input.move.x || input.move.y) p.halt();
     if (this.just && this.nearby() !== this.just) this.just = null;
     if (this.target !== this.shown) this.suggest();
-    if (this.tap?.card) { if (this.target) this.visit(this.target); } else if (this.tap) this.tapped(this.tap);   // 札（「歩いていく」）を押したら、次の所へ。それ以外は、景色をさわった
+    if (this.tap?.card) { if (this.target) this.visit(this.target); else this.openReport(); } else if (this.tap) this.tapped(this.tap);   // 札（「歩いていく」）を押したら、次の所へ。それ以外は、景色をさわった
     if (this.state !== 'walk') return;
     // スペース・A も、札のボタンと同じ
-    if (input.pressed('act') && !(this.grace > 0) && this.target) { this.visit(this.target); return; }
+    if (input.pressed('act') && !(this.grace > 0)) { if (this.target) this.visit(this.target); else this.openReport(); return; }
     if (this.waving > 0) { this.waving -= dt; this.waveT += dt; const g = p.girl; for (const s of 'LR') g.want[s] = POSE.wave(s, { t: this.waveT, fp: true }); if (this.waving <= 0) g.take('rest'); }
     p.step(dt, { move: input.move, look: input.look });
   }

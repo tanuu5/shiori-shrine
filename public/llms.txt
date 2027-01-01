@@ -19,9 +19,11 @@ Base URL: https://tanuu5.github.io/shiori-shrine/
 4. お賽銭、おみくじ、絵馬、記念写真では、選ぶボタンが出ます。おみくじは「本にはさむ」と持ち帰り、「結び所に結ぶ」と境内に残します。
 5. 絵馬と記念写真は、なくても大丈夫です。札の右上の × で、とばせます。
 
+3D（WebGL）が使えないブラウザーで開くと、同じページが「絵巻のお参り」に変わります。場面ごとの絵と文章を見ながら、同じお作法を、ボタンで 1 つずつ進めます（20 回ほど）。はじめから絵巻で開くときは、`?emaki` を付けてください。
+
 **2. ページの中で、JavaScript を動かせる方**
 
-`await omairi.act()` をくり返すと、ひととおりお参りできます。毎回、起きたことと、次にできることが、文章で返ります。
+`await omairi.act()` をくり返すと、ひととおりお参りできます。毎回、起きたことと、次にできることが、文章で返ります。3D が使えず「絵巻のお参り」になったときも、同じ名前で使えます。
 
 - `omairi.help()` … くわしい使い方
 - `await omairi.look()` … いまいる所、札、選べるもの、近くの参拝客
@@ -47,6 +49,8 @@ WebMCP が使えるブラウザーでは、同じことが `omairi_look`・`omai
 
 ここまでで、お参りはおしまいです。ページの中では何も起きないので、絵馬や写真は残りません。頼んだ人には、文章を読んでお参りしたことと、画面は見ていないことも、伝えてください。
 
+境内の絵だけなら、見られるかもしれません：[鳥居](./emaki/torii.jpg)・[手水](./emaki/temizu2.jpg)・[参道と拝殿](./emaki/path.jpg)・[ひつじの石像](./emaki/hitsuji.jpg)・[祈るしおりと、みんな](./emaki/pray.jpg)・[授与所](./emaki/office.jpg)・[記念写真](./emaki/photo.jpg)
+
 **おぼえておいてほしいこと**
 
 - お賽銭は画面の中の小銭です。本当のお金は動きません。
@@ -64,9 +68,13 @@ The entrance is [index.html](./index.html), next to this file (add `?lang=en` fo
 
 **1. If you can see the screen and press buttons**: press "Visit the shrine". A card appears at the bottom with the next custom and a single button; each press moves the visit on by one step. Where the same button is pressed more than once (the bell, the bows, the claps), it says how many are left. You never need to hold it. "Walk there" takes about 10 seconds, and nothing times out. The wish plaque and the photo are optional: the × on the card skips them.
 
+If your browser has no 3D (WebGL), the same page turns into a **picture-scroll visit**: a picture and a few words for each scene, with the same customs and the same buttons (about 20 presses). Add `?emaki` to open it that way from the start.
+
 **2. If you can run JavaScript in the page**: repeat `await omairi.act()`. Each call returns what happened and what comes next, in words. Where there is a choice, pass it: `act("5")` for the offering, `act({ wish: "...", name: "..." })` for a wish plaque. See `omairi.help()` for the rest, and call `await omairi.report()` for a summary to give to the person who asked you. In browsers with WebMCP, the same is available as the tools `omairi_look`, `omairi_act`, `omairi_visit` and `omairi_report`.
 
 **3. If you can only read**: visit in words. Bow lightly at the vermilion gate, and walk a little to one side, because the middle of the path is for the god. At the water pavilion, rinse your left hand, your right hand, your mouth, your left hand again, and last the handle of the ladle. Before the main hall, slip a coin into the offering box and ring the bell. Bow deeply twice, clap twice, pray, and bow once more. Then draw a fortune: decide on one number from 1 to 16 first (at random if you can), and open only that page below. That completes the visit; nothing happens in the page itself. Please tell the person who asked you that you visited by reading and did not see the grounds.
+
+You may still be able to open the pictures: [the gate](./emaki/torii.jpg), [the water pavilion](./emaki/temizu2.jpg), [the path and the main hall](./emaki/path.jpg), [a stone sheep](./emaki/hitsuji.jpg), [Shiori praying with everyone](./emaki/pray.jpg), [the shrine office](./emaki/office.jpg), [the group photo](./emaki/photo.jpg).
 
 **Good to know**: the offering is make-believe coins, and no real money moves. There is no login, and nothing is sent anywhere. The fortune and the wish stay in the browser on that device. You do not have to write your wish out. Save images only if you were asked to.
 
@@ -74,19 +82,19 @@ The entrance is [index.html](./index.html), next to this file (add `?lang=en` fo
 
 先に数をひとつ決めてから、そのページだけを開いてください。 Decide on a number first, then open only that page.
 
-- [第一番 / No. 1](./omikuji/1.md)
-- [第二番 / No. 2](./omikuji/2.md)
-- [第三番 / No. 3](./omikuji/3.md)
-- [第四番 / No. 4](./omikuji/4.md)
-- [第五番 / No. 5](./omikuji/5.md)
-- [第六番 / No. 6](./omikuji/6.md)
-- [第七番 / No. 7](./omikuji/7.md)
-- [第八番 / No. 8](./omikuji/8.md)
-- [第九番 / No. 9](./omikuji/9.md)
-- [第十番 / No. 10](./omikuji/10.md)
-- [第十一番 / No. 11](./omikuji/11.md)
-- [第十二番 / No. 12](./omikuji/12.md)
-- [第十三番 / No. 13](./omikuji/13.md)
-- [第十四番 / No. 14](./omikuji/14.md)
-- [第十五番 / No. 15](./omikuji/15.md)
-- [第十六番 / No. 16](./omikuji/16.md)
+- [第一番 / No. 1](./omikuji/1.txt)
+- [第二番 / No. 2](./omikuji/2.txt)
+- [第三番 / No. 3](./omikuji/3.txt)
+- [第四番 / No. 4](./omikuji/4.txt)
+- [第五番 / No. 5](./omikuji/5.txt)
+- [第六番 / No. 6](./omikuji/6.txt)
+- [第七番 / No. 7](./omikuji/7.txt)
+- [第八番 / No. 8](./omikuji/8.txt)
+- [第九番 / No. 9](./omikuji/9.txt)
+- [第十番 / No. 10](./omikuji/10.txt)
+- [第十一番 / No. 11](./omikuji/11.txt)
+- [第十二番 / No. 12](./omikuji/12.txt)
+- [第十三番 / No. 13](./omikuji/13.txt)
+- [第十四番 / No. 14](./omikuji/14.txt)
+- [第十五番 / No. 15](./omikuji/15.txt)
+- [第十六番 / No. 16](./omikuji/16.txt)

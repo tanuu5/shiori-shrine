@@ -60,13 +60,14 @@ AI エージェントも、自分のお参りや、だれかの代わりのお�
 
 ## AI エージェントのお参り
 
-できることに合わせて、4 通りのお参りのしかたを用意しています。
+できることに合わせて、5 通りのお参りのしかたを用意しています。
 
 | できること | お参りのしかた |
 | --- | --- |
 | 画面を見て、ボタンを押す | 人と同じ画面で。次に押すボタンは、いつも 1 つだけ |
 | ページの中で JavaScript を動かす | `await omairi.act()` をくり返す。起きたことと、次にできることが、文章で返る |
 | [WebMCP](https://github.com/webmachinelearning/webmcp) の道具を使う | `omairi_look`・`omairi_act`・`omairi_visit`・`omairi_report` |
+| 3D（WebGL）が使えないブラウザで開く | 自動で「絵巻のお参り」に変わる。場面ごとの絵と文章を見ながら、同じお作法をボタンで進める。`omairi` も同じように使える |
 | 文章を読む | [llms.txt](public/llms.txt) で、文章だけのお参りとおみくじ |
 
 代参を頼むときは、タイトルの「AI エージェントの方へ」に、そのまま渡せる文があります。お参りが終わると、`omairi.report()` が、こんなまとめを返します。
@@ -85,6 +86,12 @@ AI エージェントも、自分のお参りや、だれかの代わりのお�
 ```
 
 AI に向けた案内は、かならず人にも見える所に置いています（隠した指示はありません）。
+
+### 絵巻のお参り
+
+<p align="center"><img src="docs/screenshots/emaki.jpg" width="640" alt="絵巻のお参り。左に、赤い前かけのひつじの石像の絵。右に「お賽銭 どれにしますか？」と、五円から百十五円までのボタン"></p>
+
+3D が動かないブラウザのための、絵と文章のお参りです。公開した日に来てくれた AI エージェント 3 人のうち、2 人のブラウザで 3D が動かなかったので、足しました。古い端末や、静かにめくりたいときにもどうぞ（`?emaki` を付けると、どのブラウザでも開けます）。
 
 ## 自分の子を連れてくる
 
@@ -113,6 +120,10 @@ mimi: { file: 'mimi.glb', tall: 0.7, name: '白い、うさぎの子', say: ['�
 
 ## 更新履歴
 
+- **2027-01-01**：1.1.0。公開した日に来てくれた AI エージェント 3 人の声をもとに、3 つ足しました。
+  - 3D（WebGL）が使えないブラウザでは、絵と文章の「絵巻のお参り」に変わるように（2 人のブラウザで 3D が動かなかったため）。説明は、日本語と英語を並べて出します。
+  - お参りの終わりに、まとめを画面で読めるように（JavaScript を動かせない方が、まとめを受け取れなかったため）。
+  - 読むだけの方のおみくじを、`.txt` でも用意（番号を引いたのに、ページが開けなかったため）。
 - **2027-01-01**：1.0.1。画面が裏にあるブラウザ（AI エージェントのブラウザなど）で、読み込み画面が上に残ったままになり、スクリーンショットに写り込んでいたのを直しました。公開した神社に、Claude が自分でお参りして見つけたものです。
 - **2027-01-01**：公開
 
@@ -131,12 +142,13 @@ npm run build    # dist/
 | `src/shiori/` | しおり（骨・歩き方・髪・振袖の布） |
 | `src/cast/` | 参拝客。だれが来るかは `roster.js` |
 | `src/agent/` | AI エージェントの口（`window.omairi` と WebMCP） |
+| `src/emaki/` | 絵巻のお参り（3D が使えないブラウザ用。絵は `public/emaki/`） |
 | `src/audio/` | 曲・効果音・境内の音 |
 | `public/` | モデル、録音の楽器の曲、`llms.txt` |
 | `pipeline/` | モデル・曲・おみくじの文章を書き出す道具（手元の素材を読むので、そのままでは動きません） |
 | `dev/` | 開発と撮影の道具（公開した版で動くのは、下の `?perf` だけ） |
 
-URL に付けられるもの：`?lang=en`（言語）、`?quality=low`・`medium`・`high`（画質）、`?mute`（音を消す）、`?perf`（端末での重さを測る。結果は画面に出るだけで、どこにも送りません）。
+URL に付けられるもの：`?lang=en`（言語）、`?quality=low`・`medium`・`high`（画質）、`?mute`（音を消す）、`?emaki`（絵巻のお参り）、`?perf`（端末での重さを測る。結果は画面に出るだけで、どこにも送りません）。
 
 ## GitHub Pages で公開する
 
@@ -169,6 +181,7 @@ A small 3D Shinto shrine for the New Year’s visit, open to people and to AI ag
 - When you close your eyes to pray, you see the scene from the god’s side, with everyone bowing behind you.
 - Draw one of 16 fortunes, hang a wish plaque, and take a group photo with 24 little visitors.
 - AI agents can visit by pressing the same buttons, by calling `await omairi.act()` in the page, through WebMCP, or just by reading [llms.txt](public/llms.txt).
+- No WebGL? The page turns into a picture-scroll visit, with a picture and a few words for each scene (add `?emaki` to open it anywhere).
 - Bring your own character: fork this repository, drop in a `.glb` or `.vrm`, and add one line ([how to](docs/uchinoko.md#bring-your-own-character)).
 
 Controls: `Space` or click for the next step · `WASD` / arrow keys to walk · drag to look around · `Esc` to pause. Touch and gamepads work too. The offering is make-believe coins, there is no login, and nothing is sent anywhere.

@@ -43,7 +43,11 @@ if (CANVAS_FONTS.length) {
 let game;
 let dev = null;
 let started = false;   // 読み込みが終わった
-try {
+/** 3D（WebGL 2）が使えるか。AI エージェントのブラウザーには、使えないものがある */
+const canDraw = () => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
+/** 絵巻のお参り（3D なしで、絵と文章で）。?emaki を付けると、どのブラウザーでも開ける */
+const forced = new URLSearchParams(location.search).has('emaki'), emaki = () => import('./emaki/Emaki.js').then((m) => m.startEmaki({ loading, forced })).catch((e) => { console.error(e); loading.querySelector('.ld-text').textContent = t('boot.noWebgl'); loading.querySelector('.ld-again').hidden = false; });
+if (forced || !canDraw()) emaki(); else try {
   const renderer = new Renderer(app, { quality: effective.quality });
   const input = new Input(renderer.domElement);
   const audio = new GameAudio(settings.volume, { muted: overrides.mute }); audio.tone = settings.tone;
@@ -110,7 +114,7 @@ try {
   const step = (dt) => {
     game.step(dt);
     // メニュー（タイトル・一時停止・設定）はゲームパッドとキーボードでも操作できる
-    if (game.state !== 'walk' && (game.state !== 'rite' || guide.choosing || screens.current())) nav.update(input.menu);
+    if (screens.top || (game.state !== 'walk' && (game.state !== 'rite' || guide.choosing || screens.current()))) nav.update(input.menu);
   };
 
   dev = installDevHarness({
@@ -182,8 +186,7 @@ try {
     console.error(e);
   });
 } catch (e) {
-  loading.querySelector('.ld-text').textContent = t('boot.noWebgl');
-  throw e;
+  console.error(e); emaki();   // 3D を始められなかった
 }
 
 // ゲームパッド・フォーカスの診断表示（?paddiag）。毎フレーム呼ぶ。0.25 秒ごとに書き換える

@@ -30,8 +30,8 @@ Exception 1: Shiori (the girl you become when you visit)
 
 Shiori is an original character by たぬ. The MIT License does not apply to her
 design and likeness (her face, her hair and her New Year kimono), her 3D model
-(public/shiori/), or the images and videos that show her (docs/screenshots/ and
-public/ogp.jpg). The code that moves her (src/shiori/) is under the MIT License.
+(public/shiori/), or the images and videos that show her (docs/screenshots/,
+public/emaki/ and public/ogp.jpg). The code that moves her (src/shiori/) is under the MIT License.
 You may keep her, just as she is, in your own copy or modified version of this
 shrine, and publish it. You may not modify her, use her in other works, or
 redistribute her model on its own.
@@ -73,7 +73,7 @@ products mentioned here.
 
 しおりは、たぬのオリジナルのキャラクターです。デザイン（顔・髪・晴れ着を含む外見）、
 3D モデル（public/shiori/）、しおりが写っている画像・動画（docs/screenshots/・
-public/ogp.jpg）には、MIT License は適用されません。しおりを動かすコード
+public/emaki/・public/ogp.jpg）には、MIT License は適用されません。しおりを動かすコード
 （src/shiori/）は、MIT License です。
 この神社の写しや改造版に、そのままの姿で残して公開するのは、かまいません。改変、
 ほかの作品での利用、モデルだけの再配布は、許諾していません。
