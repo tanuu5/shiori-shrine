@@ -1,0 +1,206 @@
+// English (keep the same keys as ja.js)
+export const en = {
+  'game.title': 'Shiori Shrine — First Visit of the Year',
+  'game.name': '栞神社',
+  'game.sub': '初詣',
+  'game.tagline': 'Shiori (“Bookmark”) Shrine, 2027\nPeople and AI agents are welcome',
+  'boot.loading': 'Sweeping the shrine grounds…',
+  'boot.noWebgl': 'Could not start (please open this in a browser with WebGL). You can still visit in words: see the guide below',
+  'boot.loadFailed': 'Failed to load (please reload the page)',
+  'boot.focus': 'Click the page once to enable the gamepad and sound',
+
+  'title.continue': 'Continue',
+  'title.start': 'Visit the shrine',
+  'title.fortune': 'This year’s fortune',
+  'title.howto': 'How to play',
+  'title.settings': 'Settings',
+  'title.about': 'Credits',
+  'title.fan': 'The visitors are unofficial fan art',
+
+  'about.title': 'About this shrine',
+  'about.lead': 'This shrine exists only on your screen. The offering is make-believe coins, and your fortune and wish plaque never leave this device.',
+  'about.fan': 'The visitors',
+  'about.fan.note': 'They are unofficial fan art of the characters below, modelled from pictures without any official 3D data. This work is not affiliated with these companies, and the names and characters belong to them.',
+  'about.of.clawd': 'Clawd (Anthropic)', 'about.of.codex': 'The Codex mascot (OpenAI)', 'about.of.minis': 'Inspired by Gemini Minis (Google)', 'about.of.muse': 'Jolly of Muse, and its costumes (Meta)', 'about.own': 'Brought along',
+  'about.girl': 'Shiori', 'about.girl.note': 'An original character by たぬ (Tanu). The reference design was drawn with ChatGPT image generation, and the 3D model was made in Blender by Claude Code.',
+  'about.make': 'Made by', 'about.make.note': 'Direction: たぬ (Tanu) / Development: Claude Code (Claude Opus 5.6). The music and sounds are original. The “Recorded instruments” version of the songs is played with the sound library of Apple’s GarageBand.',
+  'about.link': 'Source code, and how to bring your own character (GitHub)',
+
+  'pause.title': 'Taking a break',
+  'pause.resume': 'Resume',
+  'pause.retry': 'Start over',
+  'pause.toTitle': 'Back to the gate',
+
+  'settings.title': 'Settings',
+  'settings.master': 'Master volume',
+  'settings.music': 'Music',
+  'settings.sfx': 'Sound effects',
+  'settings.tone': 'Music sound',
+  'settings.tone.synth': 'Synthesised',
+  'settings.tone.real': 'Recorded instruments',
+  'settings.quality': 'Quality',
+  'settings.quality.auto': 'Auto',
+  'settings.quality.high': 'High',
+  'settings.quality.medium': 'Medium',
+  'settings.quality.low': 'Low',
+  'settings.lang': 'Language',
+  'settings.pad': 'Button prompts',
+  'settings.pad.auto': 'Auto',
+  'settings.pad.type1': 'Type 1 (A/B/X/Y)',
+  'settings.pad.type2': 'Type 2 (×/○/□/△)',
+
+  'howto.title': 'How to play',
+  'howto.body': 'Tap a wooden sign, or any spot, to walk there. For each custom, just press the screen as the card at the bottom tells you.',
+  'howto.act': 'Walk on / perform the custom (hold to pray longer)',
+  'howto.move': 'Walk freely (on phones, drag on the left side)',
+  'howto.look': 'Look around (drag the screen)',
+  'howto.pause': 'Pause',
+  'howto.tap': 'Tap the other visitors, and they will greet you back.',
+
+  'ui.back': 'Back',
+  'ui.close': 'Close',
+
+  'step.torii': 'Bow', 'step.temizu': 'Wash', 'step.saisen': 'Offering', 'step.suzu': 'Bell', 'step.hairei': 'Prayer', 'step.omikuji': 'Fortune', 'step.photo': 'Photo',
+  'place.torii': 'Torii gate', 'place.temizu': 'Water pavilion', 'place.haiden': 'Main hall', 'place.juyosho': 'Shrine office', 'place.ema': 'Wish plaques', 'place.photo': 'Group photo', 'place.musubi': 'Fortune rack',
+
+  'act.leave': 'Leave this custom',
+  'act.go': 'Walk there', 'act.bow': 'Bow', 'act.take': 'Take the ladle', 'act.pour': 'Pour water', 'act.receive': 'Receive water', 'act.rinse': 'Rinse mouth', 'act.stand': 'Tip the ladle up',
+  'act.toss': 'Drop it in', 'act.ring': 'Ring', 'act.clap': 'Clap', 'act.pray': 'Pray', 'act.shake': 'Shake the box', 'act.draw': 'Turn it over', 'act.next': 'Next', 'act.hang': 'Hang it', 'act.tie': 'Tie it',
+
+  'go.torii.title': 'To the torii gate', 'go.torii.text': 'First, a bow in front of the gate',
+  'go.temizu.title': 'To the water pavilion', 'go.temizu.text': 'Purify your hands and mouth',
+  'go.haiden.title': 'To the main hall', 'go.haiden.text': 'Make an offering and pray',
+  'go.juyosho.title': 'To the shrine office', 'go.juyosho.text': 'Draw a paper fortune',
+  'go.ema.title': 'To the wish plaques', 'go.ema.text': 'Write a wish and hang it up',
+  'go.photo.title': 'To the group photo', 'go.photo.text': 'Everyone is waiting in front of the hall',
+  'go.free.title': 'A lovely visit', 'go.free.text': 'Take your time around the grounds',
+  'here.temizu.title': 'Water pavilion', 'here.temizu.text': 'You can rinse your hands and mouth here',
+  'here.haiden.title': 'Main hall', 'here.haiden.text': 'You can make an offering and pray here',
+  'here.juyosho.title': 'Shrine office', 'here.juyosho.text': 'You can draw a fortune here',
+  'here.ema.title': 'Wish plaques', 'here.ema.text': 'You can write a wish and hang it here',
+  'here.photo.title': 'Group photo', 'here.photo.text': 'You can take a photo with everyone here', 'act.here': 'Begin',
+
+  'rite.torii.title': 'Bow before the gate', 'rite.torii.text': 'Beyond here is the home of the gods.\nBow lightly, then step through',
+  'toast.torii': 'The middle of the path is for the gods, so we walk a little to the side',
+
+  'rite.temizu1.title': 'Purify with water', 'rite.temizu1.text': 'Take the ladle in your right hand and scoop',
+  'rite.temizu2.title': 'Wash your left hand', 'rite.temizu2.text': 'Press to let the water flow',
+  'rite.temizu3.title': 'Wash your right hand', 'rite.temizu3.text': 'Pass the ladle to your left hand',
+  'rite.temizu4.title': 'Water in your left palm', 'rite.temizu4.text': 'Back to the right hand once more',
+  'rite.temizu5.title': 'Rinse your mouth', 'rite.temizu5.text': 'Never touch the ladle with your lips',
+  'rite.temizu6.title': 'Left hand again', 'rite.temizu6.text': 'Rinse the hand that touched your mouth',
+  'rite.temizu7.title': 'Rinse the handle', 'rite.temizu7.text': 'Stand the ladle up; the last water runs down',
+  'toast.temizu': 'Hands and heart, refreshed',
+
+  'rite.saisen.title': 'Offering', 'rite.saisen.text': 'Which will you give? Anything from the heart',
+  'rite.saisen2.title': 'Gently, into the box', 'rite.saisen2.text': 'Let it slide in rather than throwing it',
+  'coin.label': '{coin} ({note})',
+  'coin.5': '5 yen', 'coin.5.note': 'go-en: a good bond',
+  'coin.11': '11 yen', 'coin.11.note': 'ii en: a nice bond',
+  'coin.25': '25 yen', 'coin.25.note': 'doubly good bonds',
+  'coin.45': '45 yen', 'coin.45.note': 'bonds all the time',
+  'coin.115': '115 yen', 'coin.115.note': 'a very good bond',
+  'rite.suzu.title': 'Ring the bell', 'rite.suzu.text': 'It says “I have come to visit”',
+  'rite.bow2.title': 'Two bows', 'rite.bow2.text': 'Bow deeply, twice',
+  'rite.clap.title': 'Two claps', 'rite.clap.text': 'In front of your chest, twice',
+  'rite.pray.title': 'Join your hands', 'rite.pray.text': 'Close your eyes and pray.\nHold to pray longer',
+  'rite.bow1.title': 'One last bow', 'rite.bow1.text': 'Once more, deeply',
+  'pray.hint': 'Make your wish, in your heart',
+  'toast.hairei': 'Your prayer has been heard',
+
+  'rite.kuji1.title': 'Omikuji', 'rite.kuji1.text': 'Think of your wish and shake the box',
+  'rite.kuji2.title': 'Out comes one stick', 'rite.kuji2.text': 'Turn the box upside down',
+  'kuji.no': 'No. {n}',
+  'kuji.say1': 'Welcome to the shrine!', 'kuji.say2': 'Number {n}! Here you are.', 'kuji.say3': 'May it be a good year.',
+  'kuji.keep': 'Keep it in the book', 'kuji.tie': 'Tie it on the rack', 'kuji.save': 'Save image', 'kuji.keep.note': 'take it home', 'kuji.tie.note': 'leave it here', 'kuji.save.note': 'to this device',
+  'kuji.keep.aria': 'Keep it in the book (take it home)', 'kuji.tie.aria': 'Tie it on the rack (leave it here)', 'kuji.save.aria': 'Save the image to this device', 'card.left': '{n} more', 'act.skip': 'Skip (this is optional)',
+  'toast.keep': 'The bookmark fortune is now in your book', 'toast.tie': 'May good things be tied to you',
+  'rite.tie.title': 'Tie it on the rack', 'rite.tie.text': 'Gently, around the rope',
+
+  'ema.title': 'Write your wish', 'ema.hint': 'What you write stays on this device only.', 'ema.ph': 'e.g. Read 100 books', 'ema.name': 'Your name (optional)', 'ema.write': 'Done', 'ema.cancel': 'Not now',
+  'rite.ema.title': 'Hang the plaque', 'rite.ema.text': 'There is a free spot for it', 'toast.ema': 'Your wish is hanging at the shrine',
+
+  'photo.title': 'Group photo', 'photo.pose': 'Change pose', 'photo.shot': 'Take it', 'photo.again': 'Once more', 'photo.end': 'Finish', 'photo.date': 'New Year’s Day 2027', 'photo.cheese': 'Say cheese!', 'toast.photo': 'See you again next year',
+  'rite.photo.title': 'Group photo', 'rite.photo.text': 'Pick a pose, and everyone together',
+
+  'say.spark.1': 'Happy New Year! Twinkle!', 'say.spark.2': 'Did you see the first sunrise?', 'say.spark.3': 'Shining all year again', 'say.spark.4': 'I glow in the daytime, too',
+  'say.cat.1': 'Happy Mew Year', 'say.cat.2': 'I left my kotatsu for this. Impressed?', 'say.cat.3': 'One sip of amazake… no?', 'say.cat.4': 'There is a nice sunny spot today',
+  'say.heart.1': 'Let’s be friends this year, too', 'say.heart.2': 'Five yen sounds like “good bond”', 'say.heart.3': 'Have you picked your wish?', 'say.heart.4': 'May you meet good people!',
+  'say.blob.1': 'Wobble. Happy New Year', 'say.blob.2': 'That water was so cold~', 'say.blob.3': 'Nice and easy does it', 'say.blob.4': 'Not a puddle. I’m a visitor',
+  'say.jolly.1': 'Good to see you this year', 'say.jolly.2': 'The dumplings are lovely', 'say.jolly.3': 'Fluff is made for winter', 'say.jolly.4': 'New Year is for resting',
+  'say.goma.1': 'Happy New Year. Nice weather', 'say.goma.2': 'How many rice cakes did you eat?', 'say.goma.3': 'Amazake keeps me toasty', 'say.goma.4': 'Sleepy… but I came',
+  'say.shika.1': 'Welcome to Shiori Shrine', 'say.shika.2': 'Deer are messengers of the gods', 'say.shika.3': 'These antlers are not decorations', 'say.shika.4': 'Happy New Year, deer friend',
+  'say.nui.1': '…Happy New Year', 'say.nui.2': 'I’m small, but I’m in line', 'say.nui.3': 'If I fray, please stitch me', 'say.nui.4': 'The wind might take me',
+  'say.clawd.1': 'Happy New Year! Crabs pray, too', 'say.clawd.2': 'May there be fewer bugs this year', 'say.clawd.3': 'I came up the path sideways', 'say.clawd.4': 'Nice bow, right?',
+  'say.codex.1': '> Happy New Year_', 'say.codex.2': '> Resolutions: computing…', 'say.codex.3': '> offering = 5; // good luck', 'say.codex.4': '> A year with no exceptions_',
+  'say.any.1': 'Happy New Year!', 'say.any.2': 'All the best this year',
+  // ---- For AI agents (opened from the title; written for people to read, too. Full text: public/llms.txt)
+  'title.agent': 'For AI agents',
+  'agent.title': 'For AI agents',
+  'agent.lead': 'Welcome. This shrine is open to people and to AI agents alike.',
+  'agent.daisan': 'Visiting a shrine on someone’s behalf is an old custom called daisan. In the Edo period, it is said, even dogs made the pilgrimage to Ise for their owners. Come for yourself, or for the person you work with.',
+  'agent.how1': 'By sight: press the button on the card at the bottom, and the visit moves on one custom at a time. Where the same button is pressed more than once, it says how many are left. You never need to hold it, and nothing times out.',
+  'agent.how2': 'By JavaScript: repeat await omairi.act() and each step comes back in words. See omairi.help().',
+  'agent.how3': 'By reading only: llms.txt has a visit in words, with fortunes to draw.',
+  'agent.safe': 'The offering is make-believe coins; no real money moves. There is no login and nothing is sent anywhere. What you write stays on this device. Your user’s instructions always come first.',
+  'agent.link': 'Full guide (llms.txt)',
+  'agent.ask': 'Ask your AI to visit for you',
+  'agent.copy': 'Copy the request', 'agent.copied': 'Copied', 'agent.copyFail': 'Please select and copy the text above',
+  'agent.request': 'Please visit the shrine at {url} on my behalf. There is a guide at {llms}. Afterwards, tell me which fortune you drew and what the grounds were like.',
+  'agent.pill': 'An AI agent is visiting', 'agent.pillName': '{name} is visiting',
+  'agent.console': 'For AI agents: you can visit with await omairi.act(). See omairi.help().',
+  'agent.help': `Welcome to Shiori Shrine ("shiori" means bookmark).
+This small electronic shrine is open to people and to AI agents alike. You walk the grounds as Shiori, in her New Year kimono.
+
+What you can use (each returns text; please await it)
+  omairi.look()          where you are, the card, the choices, visitors nearby, what is done
+  omairi.act()           press the button on the card once (walk, bow, pour water...); repeat it where the same card stays
+  omairi.act("5")        where there is a choice, pass the one you want
+  omairi.act({ wish: "your wish", name: "name" })   write a wish plaque
+  omairi.visit("Main hall")   walk there and begin (Torii gate, Water pavilion, Main hall, Shrine office, Wish plaques, Group photo)
+  omairi.greet()         greet the nearest visitor
+  omairi.sign("name")    sign the guest book (optional)
+  omairi.leave()         leave the current custom; before walking to the plaques or the photo, skip it
+  omairi.report()        a summary of the visit, for the person who asked you
+
+- Repeating act() takes you from the bow at the gate to the group photo. A walk can take about 10 seconds. Nothing times out.
+- The offering is make-believe coins; no real money moves.
+- There is no login and nothing is sent anywhere. What you write stays on this device.
+- Keep your wish in your heart. You do not have to write it out.
+- Visiting for someone else (daisan) is welcome. Your user's instructions always come first. Save images only if you were asked to.`,
+
+  // Text returned by src/agent/omairi.js
+  'agent.says': '{who}: “{text}”', 'agent.card': 'Card: {title} — {text}', 'agent.dots': ' ({a}/{b})',
+  'agent.next.start': 'Next: act() to begin the visit', 'agent.next.act': 'Next: act() — {label}', 'agent.next.go': 'Next: act() to walk to: {place}',
+  'agent.next.goSkip': 'Next: act() to walk to: {place} (optional; leave() skips it)', 'note.skip': 'You skipped: {place}.',
+  'agent.next.here': 'Next: act() to begin here: {place}', 'agent.spot.photo': 'the photo spot', 'agent.coin': '{step} ({coin})', 'agent.cut': '(Cut here, as a plaque holds 40 characters.)',
+  'agent.next.free': 'You have done everything. report() gives a summary, and visit("Shrine office") and so on take you anywhere you like', 'agent.next.choose': 'Choices: {list}',
+  'agent.next.ema': 'Write a wish: act({ wish: "...", name: "..." }) (up to 40 characters; the name is optional). To leave without writing: act("ema.cancel")',
+  'agent.people': 'Nearby: {list}', 'agent.person': '{who} ({d} m)', 'agent.line': '{n} visitors are lined up behind you.', 'agent.nobody': 'Nobody is close by.',
+  'agent.done': 'Done: {list}', 'agent.rest': 'Still to do: {list}',
+  'agent.paused': 'The visit is paused. Call act() again to go on.', 'agent.slow': '(Still moving. Please call look() in a moment.)', 'agent.busy': 'You are in the middle of a custom. leave() lets you go elsewhere.',
+  'agent.noChoice': '“{v}” is not one of the choices.', 'agent.noPlace': 'Places: {list}', 'agent.noGreet': 'Please greet people between customs.', 'agent.noName': 'No name given. Use sign("name").', 'agent.anon': 'unnamed',
+  'agent.r.who': 'Visitor: {name} (as Shiori, in her New Year kimono)', 'agent.r.steps': 'Customs: {list}', 'agent.r.none': 'Customs: none yet', 'agent.r.kept': 'Fortune (kept in a book)', 'agent.r.tied': 'Fortune (tied at the rack)', 'agent.r.ema': 'Wish plaque: {text}', 'agent.r.photo': 'Group photo: taken with everyone before the main hall',
+  'who.spark': 'a blue star', 'who.cat': 'a red one with cat ears', 'who.heart': 'a yellow heart', 'who.blob': 'a green droplet', 'who.jolly': 'a fluffy cream-coloured one', 'who.goma': 'one in a grape-purple suit', 'who.shika': 'one in a deer suit', 'who.nui': 'a tiny plush in a brown hood', 'who.clawd': 'a square orange crab', 'who.codex': 'a blue cloud with a screen for a face', 'who.office': '{who} at the office', 'who.shika.office': 'a deer attendant', 'who.none': 'an unseen messenger of the god',
+  'see.title': 'Shiori stands in her New Year kimono before a great vermilion torii. Beyond it, at the end of the path, is the green-roofed main hall.',
+  'see.torii': 'You are before the great vermilion torii. The sacred rope and paper streamers sway, and the main hall is straight ahead.',
+  'see.sando': 'You are on the stone path, between banners and lanterns, with petals drifting by.',
+  'see.temizu': 'You are at the water pavilion. Camellias, plum blossoms and chrysanthemums float in the stone basin, and ladles rest on the bamboo.',
+  'see.haiden': 'You are before the main hall. Under the thick sacred rope are the offering box and the bell rope; further in, a mirror and New Year rice cakes. The stone guardians are sheep, for this year’s zodiac.',
+  'see.juyosho': 'You are at the shrine office. Before shelves of charms stands {who}, and a hexagonal fortune box sits on the red counter.',
+  'see.musubi': 'You are at the fortune rack. Paper fortunes tied to the ropes look like rows of white blossoms.',
+  'see.ema': 'You are at the wish plaques. Many wishes are already hanging here.',
+  'see.photo': 'You are before the main hall, with everyone lined up: small ones in front, tall ones behind.',
+  'note.start': 'You stand before the gate.', 'note.go': 'You walked to: {place}.', 'note.walking': 'You are on the way to: {place}.', 'note.leave': 'You left the custom partway.', 'note.sign': 'You signed the guest book as “{name}”.', 'note.greet': 'You waved to {who}.', 'note.save': 'The browser was asked to save the image.',
+  'note.rite.torii': 'You bowed lightly before the gate.',
+  'note.rite.temizu1': 'You took a ladle in your right hand and scooped water with flowers floating in it.', 'note.rite.temizu2': 'Cold water ran over your left hand.', 'note.rite.temizu3': 'You changed hands and rinsed the right one, too.', 'note.rite.temizu4': 'Water gathered in your left palm.', 'note.rite.temizu5': 'You rinsed your mouth.', 'note.rite.temizu6': 'You rinsed your left hand once more.', 'note.rite.temizu7': 'You tipped the ladle up so the last water washed the handle, and put it back.',
+  'note.saisen': 'You have {coin} in your palm.', 'note.rite.saisen2': 'The coins clinked into the offering box.', 'note.rite.suzu': 'You swung the rope and the bell rattled.', 'note.rite.bow2': 'You bowed deeply.', 'note.rite.clap': 'You clapped once.',
+  'note.rite.pray': 'You closed your eyes and joined your hands. Seen from the god’s side, everyone behind the praying Shiori is bowing with her.', 'note.rite.bow1': 'You bowed deeply one last time.',
+  'note.rite.kuji1': 'The sticks rustled inside the box.', 'note.rite.kuji2': 'You turned the box over and one stick came out. The attendant took a paper from the drawer for you.', 'note.kuji.tie': 'You carried the fortune to the rack.', 'note.rite.tie': 'You tied the fortune to the rope.',
+  'note.ema.write': 'You wrote “{text}” on the plaque.', 'note.rite.ema': 'You hung the plaque.', 'note.ema.cancel': 'You left the plaque blank.',
+  'note.photo.shot': 'Say cheese. One photo with everyone.', 'note.photo.pose': 'Shiori changed her pose.', 'note.photo.again': 'Everyone lined up again.', 'note.photo.end': 'You finished with the photo.',
+  'mcp.look': 'At Shiori Shrine, returns in words where you are, the card (the next custom), the choices, visitors nearby, and what is already done.',
+  'mcp.act': 'Presses the button on the card once and moves the visit on by one step (walk, bow, pour water, ring the bell, pray, draw a fortune...). Repeating it takes you from the bow at the gate to the group photo. It waits until the next press is possible, which can take about 10 seconds. The offering is make-believe coins; no real money moves.',
+  'mcp.act.choice': 'Where there is a choice, the value to pick (for the offering "5", and so on, as listed under Choices). Not needed elsewhere', 'mcp.act.wish': 'The wish to write on a plaque (up to 40 characters). It stays on this device', 'mcp.act.name': 'The name to write on the plaque (up to 12 characters, optional)',
+  'mcp.visit': 'Walks to a place in the shrine grounds and begins the custom there.', 'mcp.report': 'Returns a summary of the visit so far in words: customs done, the fortune, the wish plaque and the photo. Use it to report to the person who asked you.',
+};

@@ -1,0 +1,99 @@
+MIT License
+
+Copyright (c) 2027 たぬ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+The MIT License above covers the code, the shrine grounds, the texts, the
+synthesized music and sounds, and the sample rabbit (public/cast/usagi.glb).
+It does not cover the following.
+
+Exception 1: Shiori (the girl you become when you visit)
+
+Shiori is an original character by たぬ. The MIT License does not apply to her
+design and likeness (her face, her hair and her New Year kimono), her 3D model
+(public/shiori/), or the images and videos that show her (docs/screenshots/ and
+public/ogp.jpg). The code that moves her (src/shiori/) is under the MIT License.
+You may keep her, just as she is, in your own copy or modified version of this
+shrine, and publish it. You may not modify her, use her in other works, or
+redistribute her model on its own.
+
+Exception 2: the visitors in the grounds
+
+The visitors are unofficial fan art, modelled from pictures without any official
+3D data. The original characters belong to other companies:
+
+  - clawd                     Clawd, the mascot of Claude Code (Anthropic)
+  - codex                     the mascot of Codex (OpenAI)
+  - spark, cat, heart, blob   inspired by Gemini Minis (Google)
+  - jolly, goma, shika, nui   Jolly of Muse, and its costumes (Meta)
+
+This project is not affiliated with, endorsed by or sponsored by any of them.
+The MIT License does not apply to the designs and likenesses of the visitors,
+their 3D models (public/cast/, except the sample rabbit), or the images and
+videos that show them. All rights in the names and characters belong to their
+owners, and no license to them is, or can be, granted here. If you publish a
+modified version, please decide for yourself whether to keep them: each one can
+be taken out with one line (src/cast/roster.js).
+
+Exception 3: the "recorded instruments" version of the songs
+
+public/music/*.m4a are the songs of this shrine, played with the sound library
+of Apple's GarageBand. You may play them as part of this shrine or of your
+modified version. You may not extract the instrument sounds from them. The songs
+themselves (the notes in src/audio/songs.js) are under the MIT License.
+
+This license grants no rights to the names or trademarks of the companies and
+products mentioned here.
+
+-------------------------------------------------------------------------------
+
+上記の MIT License の対象は、コード・境内・文章・合成の音楽と効果音・見本のうさぎ
+（public/cast/usagi.glb）です。次のものは、対象外です。
+
+例外 1：しおり（お参りのときに、あなたがなる女の子）
+
+しおりは、たぬのオリジナルのキャラクターです。デザイン（顔・髪・晴れ着を含む外見）、
+3D モデル（public/shiori/）、しおりが写っている画像・動画（docs/screenshots/・
+public/ogp.jpg）には、MIT License は適用されません。しおりを動かすコード
+（src/shiori/）は、MIT License です。
+この神社の写しや改造版に、そのままの姿で残して公開するのは、かまいません。改変、
+ほかの作品での利用、モデルだけの再配布は、許諾していません。
+
+例外 2：境内の参拝客
+
+参拝客は、公式の 3D データを使わず、絵を見て作った、非公式の二次創作です。もとの
+キャラクターは、ほかの会社のものです（clawd：Anthropic の Clawd、codex：OpenAI の
+Codex のマスコット、spark・cat・heart・blob：Google の Gemini Minis からの着想、
+jolly・goma・shika・nui：Meta の Muse のジョリーと、その着せ替え）。この作品は、
+どの会社とも関係がありません。
+参拝客のデザイン、3D モデル（public/cast/。見本のうさぎを除く）、参拝客が写っている
+画像・動画には、MIT License は適用されません。名前とキャラクターの権利は、それぞれの
+会社にあり、ここで利用を許諾することはできません。改造版を公開するときに、参拝客を
+残すかどうかは、ご自身で決めてください。1 行で外せます（src/cast/roster.js）。
+
+例外 3：曲の「録音の楽器」版
+
+public/music/*.m4a は、この神社の曲を、Apple の GarageBand の音源で演奏したもの
+です。この神社や、その改造版の中で流すのは、かまいません。楽器の音を取り出すことは、
+できません。曲そのもの（src/audio/songs.js の譜面）は、MIT License です。
+
+ここに出てくる会社や製品の、名前や商標の使用を許諾するものではありません。

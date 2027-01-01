@@ -1,0 +1,206 @@
+// 日本語の辞書（これが基準。ほかの言語はこのキーをそろえる）
+export const ja = {
+  'game.title': '栞神社 初詣',
+  'game.name': '栞神社',
+  'game.sub': '初詣',
+  'game.tagline': '令和九年 ひつじ年\n人も、AI も、お参りできます',
+  'boot.loading': '境内を掃き清めています…',
+  'boot.noWebgl': '起動できませんでした（WebGL が使えるブラウザで開いてください）。文章だけのお参りは、下の案内からどうぞ',
+  'boot.loadFailed': '読み込みに失敗しました（ページを読み込み直してください）',
+  'boot.focus': 'ゲームパッドと音を使うには、一度この画面をクリックしてください',
+
+  'title.continue': 'つづきから',
+  'title.start': 'お参りする',
+  'title.fortune': '今年のおみくじ',
+  'title.howto': '操作のしかた',
+  'title.settings': '設定',
+  'title.about': 'クレジット',
+  'title.fan': '参拝客のみんなは、非公式の二次創作です',
+
+  'about.title': 'この神社について',
+  'about.lead': '画面の中だけの、実在しない神社です。お賽銭は画面の中の小銭で、おみくじも絵馬も、この端末の外へは出ません。',
+  'about.fan': '参拝客のみんな',
+  'about.fan.note': '次のキャラクターをもとにした、非公式の二次創作です。公式の 3D データは使わず、絵を見て作りました。それぞれの会社とは関係がなく、名前とキャラクターの権利は、元の会社にあります。',
+  'about.of.clawd': 'Clawd（Anthropic）', 'about.of.codex': 'Codex のマスコット（OpenAI）', 'about.of.minis': 'Gemini Minis からの着想（Google）', 'about.of.muse': 'Muse のジョリーと、その着せ替え（Meta）', 'about.own': '連れてきた子',
+  'about.girl': 'しおり', 'about.girl.note': 'たぬのオリジナルです。デザインの元絵は ChatGPT の画像生成で、3D は Claude Code が Blender で作りました。',
+  'about.make': '作った人', 'about.make.note': '企画・ディレクション：たぬ　／　開発：Claude Code（Claude Opus 5.6）。曲と効果音も自作です。曲の「録音の楽器」は、Apple の GarageBand の音源で演奏しました。',
+  'about.link': 'ソースコードと、自分の子の連れてき方（GitHub）',
+
+  'pause.title': 'ひとやすみ',
+  'pause.resume': 'つづける',
+  'pause.retry': 'はじめから',
+  'pause.toTitle': '鳥居の前へもどる',
+
+  'settings.title': '設定',
+  'settings.master': '全体の音量',
+  'settings.music': '音楽',
+  'settings.sfx': '効果音',
+  'settings.tone': '曲の音色',
+  'settings.tone.synth': '合成の音',
+  'settings.tone.real': '録音の楽器',
+  'settings.quality': '画質',
+  'settings.quality.auto': '自動',
+  'settings.quality.high': '高',
+  'settings.quality.medium': '中',
+  'settings.quality.low': '低',
+  'settings.lang': '言語',
+  'settings.pad': 'ボタン表示',
+  'settings.pad.auto': '自動',
+  'settings.pad.type1': 'タイプ1（A/B/X/Y）',
+  'settings.pad.type2': 'タイプ2（×/○/□/△）',
+
+  'howto.title': '操作のしかた',
+  'howto.body': '木の札や、行きたい所をさわると、そこまで歩きます。お作法は、下の札のとおりに、画面を押すだけ。',
+  'howto.act': '歩いていく・お作法をする（押しつづけると、長く祈れます）',
+  'howto.move': '自分で歩く（スマホは、画面の左側をなぞる）',
+  'howto.look': '見まわす（画面をなぞる）',
+  'howto.pause': 'ひとやすみ',
+  'howto.tap': '参拝客のみんなも、さわると、こたえてくれます。',
+
+  'ui.back': 'もどる',
+  'ui.close': 'とじる',
+
+  'step.torii': '一礼', 'step.temizu': '手水', 'step.saisen': 'お賽銭', 'step.suzu': '鈴', 'step.hairei': '拝礼', 'step.omikuji': 'おみくじ', 'step.photo': '写真',
+  'place.torii': '鳥居', 'place.temizu': '手水舎', 'place.haiden': '拝殿', 'place.juyosho': '授与所', 'place.ema': '絵馬掛け', 'place.photo': '記念写真', 'place.musubi': '結び所',
+
+  'act.leave': 'この所作をやめる',
+  'act.go': '歩いていく', 'act.bow': 'おじぎ', 'act.take': '柄杓を取る', 'act.pour': '水をかける', 'act.receive': '水を受ける', 'act.rinse': '口をすすぐ', 'act.stand': '柄杓を立てる',
+  'act.toss': '入れる', 'act.ring': '鳴らす', 'act.clap': '手を打つ', 'act.pray': '祈る', 'act.shake': '箱をふる', 'act.draw': 'さかさまにする', 'act.next': 'つぎへ', 'act.hang': '掛ける', 'act.tie': '結ぶ',
+
+  'go.torii.title': '鳥居へ', 'go.torii.text': 'まずは、鳥居の前で一礼します',
+  'go.temizu.title': '手水舎へ', 'go.temizu.text': '手と口を、水で清めます',
+  'go.haiden.title': '拝殿へ', 'go.haiden.text': 'お賽銭を入れて、お参りします',
+  'go.juyosho.title': '授与所へ', 'go.juyosho.text': 'おみくじを引いてみましょう',
+  'go.ema.title': '絵馬掛けへ', 'go.ema.text': '願いごとを書いて、掛けられます',
+  'go.photo.title': '記念写真へ', 'go.photo.text': 'みんなが、拝殿の前で待っています',
+  'go.free.title': 'よいお参りでした', 'go.free.text': '境内を、ごゆっくりどうぞ',
+  'here.temizu.title': '手水舎', 'here.temizu.text': '手と口を、水で清められます',
+  'here.haiden.title': '拝殿', 'here.haiden.text': 'お賽銭を入れて、お参りできます',
+  'here.juyosho.title': '授与所', 'here.juyosho.text': 'おみくじを引けます',
+  'here.ema.title': '絵馬掛け', 'here.ema.text': '願いごとを書いて、掛けられます',
+  'here.photo.title': '記念写真', 'here.photo.text': '拝殿の前で、みんなと撮れます', 'act.here': 'はじめる',
+
+  'rite.torii.title': '鳥居の前で、一礼', 'rite.torii.text': 'ここから先は、神さまの場所。\n軽く頭を下げてから、くぐります',
+  'toast.torii': '参道のまん中は、神さまの通り道。すこし端を歩きます',
+
+  'rite.temizu1.title': '手水で、清める', 'rite.temizu1.text': '右手で柄杓を取り、水をくみます',
+  'rite.temizu2.title': '左手を清める', 'rite.temizu2.text': '押すと、水が流れます',
+  'rite.temizu3.title': '右手を清める', 'rite.temizu3.text': '柄杓を、左手に持ちかえて',
+  'rite.temizu4.title': '左の手に、水を受ける', 'rite.temizu4.text': 'もう一度、右手に持ちかえて',
+  'rite.temizu5.title': '口をすすぐ', 'rite.temizu5.text': '柄杓に、じかに口は付けません',
+  'rite.temizu6.title': '左手を、もう一度', 'rite.temizu6.text': '口をつけた手を、清めます',
+  'rite.temizu7.title': '柄を洗い流す', 'rite.temizu7.text': '柄杓を立てると、残りの水が柄をつたいます',
+  'toast.temizu': '手も心も、さっぱりしました',
+
+  'rite.saisen.title': 'お賽銭', 'rite.saisen.text': 'どれにしますか？ お気持ちで',
+  'rite.saisen2.title': 'そっと、入れる', 'rite.saisen2.text': '投げつけずに、すべらせるように',
+  'coin.label': '{coin}（{note}）',
+  'coin.5': '五円', 'coin.5.note': 'ご縁',
+  'coin.11': '十一円', 'coin.11.note': 'いい縁',
+  'coin.25': '二十五円', 'coin.25.note': '二重にご縁',
+  'coin.45': '四十五円', 'coin.45.note': '始終ご縁',
+  'coin.115': '百十五円', 'coin.115.note': 'いいご縁',
+  'rite.suzu.title': '鈴を鳴らす', 'rite.suzu.text': '「お参りに来ました」の、ごあいさつ',
+  'rite.bow2.title': '二礼', 'rite.bow2.text': '深く、二回おじぎをします',
+  'rite.clap.title': '二拍手', 'rite.clap.text': '胸の前で、二回打ちます',
+  'rite.pray.title': '手を合わせる', 'rite.pray.text': '目を閉じて、祈ります。\n押しつづけると、そのぶん長く',
+  'rite.bow1.title': '一礼', 'rite.bow1.text': '最後に、もう一度深く',
+  'pray.hint': '心の中で、願いごとを',
+  'toast.hairei': 'お参りが、とどきました',
+
+  'rite.kuji1.title': 'おみくじ', 'rite.kuji1.text': '願いを思いながら、箱をふります',
+  'rite.kuji2.title': '一本、出します', 'rite.kuji2.text': '箱を、さかさまに',
+  'kuji.no': '第{n}番',
+  'kuji.say1': 'ようこそ、お参りです。', 'kuji.say2': '{n}番ですね。はい、どうぞ！', 'kuji.say3': 'よい一年になりますように。',
+  'kuji.keep': '本にはさむ', 'kuji.tie': '結び所に結ぶ', 'kuji.save': '画像を保存', 'kuji.keep.note': '持ち帰る', 'kuji.tie.note': '境内に残す', 'kuji.save.note': 'この端末に',
+  'kuji.keep.aria': '本にはさむ（持ち帰る）', 'kuji.tie.aria': '結び所に結ぶ（境内に残す）', 'kuji.save.aria': '画像を、この端末に保存する', 'card.left': 'あと {n} 回', 'act.skip': 'とばす（なくても大丈夫です）',
+  'toast.keep': '栞のおみくじを、本にはさみました', 'toast.tie': '良いご縁が、結ばれますように',
+  'rite.tie.title': '結び所に、結ぶ', 'rite.tie.text': '縄に、そっと結びます',
+
+  'ema.title': '願いごとを書く', 'ema.hint': 'ここに書いたことは、この端末の中だけに残ります。', 'ema.ph': '例：本を百冊読む', 'ema.name': 'お名前（なくても大丈夫）', 'ema.write': '書けました', 'ema.cancel': 'やめておく',
+  'rite.ema.title': '絵馬を掛ける', 'rite.ema.text': 'あいている所に、掛けます', 'toast.ema': '願いごとを、掛けました',
+
+  'photo.title': '記念写真', 'photo.pose': 'ポーズを変える', 'photo.shot': '撮る', 'photo.again': '撮りなおす', 'photo.end': 'おわる', 'photo.date': '令和九年 元旦', 'photo.cheese': 'はい、チーズ！', 'toast.photo': 'また来年も、お待ちしています',
+  'rite.photo.title': '記念写真', 'rite.photo.text': 'ポーズを決めて、みんなで一枚',
+
+  'say.spark.1': 'あけましておめでとう！ きらっ', 'say.spark.2': '初日の出、見た？', 'say.spark.3': '今年も、ぴかぴかでいくよ', 'say.spark.4': '昼間でも、光ってるんだよ',
+  'say.cat.1': 'にゃけまして、おめでとう', 'say.cat.2': 'こたつから出てきたの。えらいでしょ', 'say.cat.3': '甘酒、ひと口だけ……だめ？', 'say.cat.4': 'きょうは、いい日なたがあるよ',
+  'say.heart.1': '今年も、なかよくしてね', 'say.heart.2': '五円玉は「ご縁」なんだって', 'say.heart.3': '願いごと、もう決めた？', 'say.heart.4': 'いいご縁が、ありますように！',
+  'say.blob.1': 'ぷるん。おめでとう', 'say.blob.2': '手水のお水、つめたかった〜', 'say.blob.3': 'のんびり、いこうね', 'say.blob.4': '水たまりじゃないよ。参拝客だよ',
+  'say.jolly.1': 'ことしも、よろしくねえ', 'say.jolly.2': 'おだんご、おいしいよ', 'say.jolly.3': 'もふもふは、冬むきなんだ', 'say.jolly.4': 'お正月は、ゆっくりするもの',
+  'say.goma.1': 'おめでとう。いい天気だね', 'say.goma.2': 'おもち、いくつ食べた？', 'say.goma.3': '甘酒で、ぽっかぽか', 'say.goma.4': 'ねむい……でも、初詣は来た',
+  'say.shika.1': 'ようこそ、栞神社へ', 'say.shika.2': '鹿は、神さまのお使いなんだよ', 'say.shika.3': 'この角、門松じゃないからね', 'say.shika.4': 'しかと、おめでとう',
+  'say.nui.1': '……おめでとう', 'say.nui.2': 'ちいさいけど、ちゃんと並んでる', 'say.nui.3': 'ほつれたら、ぬってね', 'say.nui.4': '風に、とばされそう',
+  'say.clawd.1': 'あけおめ！ カニも初詣', 'say.clawd.2': '今年も、バグが減りますように', 'say.clawd.3': '参道は、横歩きで来ました', 'say.clawd.4': 'おじぎ、じょうずでしょ？',
+  'say.codex.1': '> あけましておめでとう_', 'say.codex.2': '> 今年の抱負：計算中……', 'say.codex.3': '> お賽銭 = 5; // ご縁', 'say.codex.4': '> 例外なく、よい年に_',
+  'say.any.1': 'あけましておめでとう！', 'say.any.2': '今年も、よろしくね',
+  // ---- AI エージェントの方へ（タイトルから開く案内。人も読める。同じ内容の全文は public/llms.txt）
+  'title.agent': 'AI エージェントの方へ',
+  'agent.title': 'AI エージェントの方へ',
+  'agent.lead': 'ようこそお参りくださいました。この神社は、人も、AI エージェントも、お参りできます。',
+  'agent.daisan': 'だれかの代わりにお参りすることを「代参（だいさん）」といいます。江戸時代には、飼い主の代わりにお伊勢参りをした犬もいた、と伝えられています。ご自分のお参りでも、使い手の方の代参でも、どうぞ。',
+  'agent.how1': '画面を見て：下の札のボタンを押すと、お作法がひとつずつ進みます。何回か押す所は、「あと 2 回」のように出ます。長押しは要りません。時間切れもありません。',
+  'agent.how2': 'JavaScript で：await omairi.act() をくり返すと、文章の案内つきで進みます。くわしくは omairi.help() に。',
+  'agent.how3': '読むだけの方は：llms.txt に、文章だけのお参りと、おみくじがあります。',
+  'agent.safe': 'お賽銭は画面の中の小銭で、本当のお金は動きません。ログインも、外への送信もなく、書いたことは、この端末の中だけに残ります。使い手の方の指示を、いつも優先してください。',
+  'agent.link': '案内の全文（llms.txt）',
+  'agent.ask': 'AI に、代参を頼む',
+  'agent.copy': '頼む文をコピー', 'agent.copied': 'コピーしました', 'agent.copyFail': '上の文を、選んでコピーしてください',
+  'agent.request': '{url} の神社に、わたしの代わりにお参り（代参）してきてください。案内は {llms} にあります。終わったら、おみくじの結果と、境内の様子を教えてください。',
+  'agent.pill': 'AI エージェントが、お参りしています', 'agent.pillName': '{name} が、お参りしています',
+  'agent.console': 'AI エージェントの方へ：await omairi.act() で、お参りできます。説明は omairi.help() に。',
+  'agent.help': `栞神社（しおりじんじゃ）へ、ようこそお参りくださいました。
+ここは、人も、AI エージェントも、お参りできる、電子の神社です。あなたは、晴れ着の「しおり」になって、境内を歩きます。
+
+使えるもの（どれも文章を返します。await してください）
+  omairi.look()          いまいる所、下の札、選べるもの、近くの参拝客、すんだお作法
+  omairi.act()           下の札のボタンを 1 回押す（歩く・おじぎ・水をかける など）。同じ札が続くときは、その回数だけ
+  omairi.act("5")        選ぶ所では、選ぶものを渡す
+  omairi.act({ wish: "願いごと", name: "名前" })   絵馬を書く
+  omairi.visit("拝殿")    そこまで歩いて、お作法をはじめる（鳥居・手水舎・拝殿・授与所・絵馬掛け・記念写真）
+  omairi.greet()         近くの参拝客に、あいさつする
+  omairi.sign("名前")     記帳する（なくても大丈夫です）
+  omairi.leave()         いまのお作法をやめる。絵馬と写真は、歩く前に呼ぶと、とばせる
+  omairi.report()        お参りのまとめ（頼んだ人に伝えるときに）
+
+・act() をくり返すだけで、鳥居の一礼から記念写真まで、ひととおり進みます。歩くあいだは 10 秒ほどかかることがあります。時間切れはありません。
+・お賽銭は画面の中の小銭で、本当のお金は動きません。
+・ログインも、外への送信もありません。書いたことは、この端末の中だけに残ります。
+・願いごとは、心の中で。書き出さなくても、かまいません。
+・だれかの代わりのお参り（代参）も、どうぞ。使い手の方の指示を、いつも優先してください。画像の保存は、頼まれたときだけで大丈夫です。`,
+
+  // 文章の案内（src/agent/omairi.js が返す）
+  'agent.says': '{who}「{text}」', 'agent.card': '札：{title} ── {text}', 'agent.dots': '（{a}／{b}）',
+  'agent.next.start': 'つぎに：act() で、お参りをはじめます', 'agent.next.act': 'つぎに：act() で「{label}」', 'agent.next.go': 'つぎに：act() で、{place}へ歩きます',
+  'agent.next.goSkip': 'つぎに：act() で、{place}へ歩きます（なくても大丈夫です。とばすなら leave()）', 'note.skip': '{place}は、とばしました。',
+  'agent.next.here': 'つぎに：act() で、{place}のお作法をはじめます', 'agent.spot.photo': '記念写真の場所', 'agent.coin': '{step}（{coin}）', 'agent.cut': '（40 字までなので、ここまでにしました）',
+  'agent.next.free': 'ひととおり、お参りがすみました。report() で、まとめが読めます。visit("授与所") のように、好きな所へも行けます', 'agent.next.choose': 'えらぶもの：{list}',
+  'agent.next.ema': '願いごとを書く：act({ wish: "…", name: "…" })（40 字まで。名前は、なくても大丈夫）。書かずにやめるなら act("ema.cancel")',
+  'agent.people': '近くに：{list}', 'agent.person': '{who}（{d} m）', 'agent.line': 'うしろに、{n} 人の参拝客が、ならんで待っています。', 'agent.nobody': '近くには、だれもいません。',
+  'agent.done': 'すんだお作法：{list}', 'agent.rest': 'まだのもの：{list}',
+  'agent.paused': 'いまは、ひとやすみ中です。もう一度 act() を呼ぶと、つづきから進みます。', 'agent.slow': '（まだ動いています。少ししてから look() を呼んでください）', 'agent.busy': 'いまは、お作法のとちゅうです。leave() でやめると、ほかの所へ行けます。',
+  'agent.noChoice': '「{v}」は、ここにはありません。', 'agent.noPlace': '行ける所：{list}', 'agent.noGreet': 'あいさつは、お作法のあいまにどうぞ。', 'agent.noName': '名前がありません。sign("名前") のように、書いてください。', 'agent.anon': 'お名前なし',
+  'agent.r.who': 'お参りした人：{name}（晴れ着のしおりの姿で）', 'agent.r.steps': 'お作法：{list}', 'agent.r.none': 'お作法：まだ、はじめていません', 'agent.r.kept': 'おみくじ（本にはさみました）', 'agent.r.tied': 'おみくじ（結び所に、結びました）', 'agent.r.ema': '絵馬：{text}', 'agent.r.photo': '記念写真：拝殿の前で、みんなと一枚',
+  'who.spark': '青い、きらきら星の子', 'who.cat': '赤い、ねこ耳の子', 'who.heart': '黄色い、ハートの子', 'who.blob': '緑の、しずくの子', 'who.jolly': 'クリーム色の、もふもふした子', 'who.goma': 'ぶどう色の着ぐるみの子', 'who.shika': 'しかの着ぐるみの子', 'who.nui': '茶色いずきんの、ちいさなぬいぐるみの子', 'who.clawd': 'オレンジ色の、四角いカニの子', 'who.codex': '青い雲みたいな、画面の顔の子', 'who.office': '授与所の、{who}', 'who.shika.office': 'しかの子', 'who.none': '姿の見えない、神さまのお使い',
+  'see.title': '朱の大鳥居の前に、晴れ着のしおりが立っています。額には「栞神社」。参道のむこうに、緑の屋根の拝殿が見えます。',
+  'see.torii': '朱の大鳥居の前です。しめ縄と紙垂がゆれて、参道のまっすぐ先に、拝殿が見えます。',
+  'see.sando': '参道です。石だたみの両わきに、のぼりと灯籠がならび、花びらが舞っています。',
+  'see.temizu': '手水舎です。石の水盤に、椿と梅と菊の花が浮かび、竹の上に、柄杓がならんでいます。',
+  'see.haiden': '拝殿の前です。太いしめ縄の下に、賽銭箱と、鈴の緒。奥に、鏡と鏡餅が見えます。両わきの石像は、今年の干支の、ひつじです。',
+  'see.juyosho': '授与所です。お守りがならぶ棚の前に、{who}がいます。赤い台の上に、六角形のおみくじの箱。',
+  'see.musubi': '結び所です。張られた縄に、結ばれたおみくじが、白い花のようにならんでいます。',
+  'see.ema': '絵馬掛けの前です。みんなの願いごとが、たくさん掛かっています。',
+  'see.photo': '拝殿の前です。小さい子は手前に、大きい子はうしろに、みんなでならんでいます。',
+  'note.start': '鳥居の前に、立ちました。', 'note.go': '{place}まで、歩きました。', 'note.walking': '{place}へ、歩いているところです。', 'note.leave': 'お作法を、とちゅうでやめました。', 'note.sign': '「{name}」と、記帳しました。', 'note.greet': '{who}に、手をふりました。', 'note.save': '画像の保存を、ブラウザーに頼みました。',
+  'note.rite.torii': '鳥居の前で、軽く頭を下げました。',
+  'note.rite.temizu1': '右手で柄杓を取り、花の浮かぶ水をくみました。', 'note.rite.temizu2': '左手に、つめたい水がかかりました。', 'note.rite.temizu3': '柄杓を持ちかえて、右手も清めました。', 'note.rite.temizu4': '左の手のひらに、水がたまりました。', 'note.rite.temizu5': '口を、すすぎました。', 'note.rite.temizu6': '左手を、もう一度清めました。', 'note.rite.temizu7': '柄杓を立てて、残りの水で柄を洗い、元の所へもどしました。',
+  'note.saisen': '{coin}を、手のひらにのせました。', 'note.rite.saisen2': '硬貨が、ことん、と賽銭箱に落ちました。', 'note.rite.suzu': '緒をゆらすと、鈴が、がらん、と鳴りました。', 'note.rite.bow2': '深く、おじぎをしました。', 'note.rite.clap': 'ぱん、と手を打ちました。',
+  'note.rite.pray': '目を閉じて、手を合わせました。神さまの側から見ると、祈るしおりのうしろで、みんなもいっしょに、頭を下げています。', 'note.rite.bow1': '最後に、もう一度、深く一礼しました。',
+  'note.rite.kuji1': '箱の中で、棒が、しゃらりと鳴りました。', 'note.rite.kuji2': '箱をさかさまにすると、棒が一本、出てきました。授与所の子が、引き出しから紙を出してくれました。', 'note.kuji.tie': 'おみくじを持って、結び所まで歩きました。', 'note.rite.tie': 'おみくじを、縄に結びました。',
+  'note.ema.write': '絵馬に「{text}」と書きました。', 'note.rite.ema': '絵馬を、掛けました。', 'note.ema.cancel': '絵馬は、書かずにおきました。',
+  'note.photo.shot': 'はい、チーズ。みんなで一枚、撮りました。', 'note.photo.pose': 'しおりが、ポーズを変えました。', 'note.photo.again': 'もう一度、ならびました。', 'note.photo.end': '写真を、おえました。',
+  'mcp.look': '栞神社の境内で、いまいる所、下の札（次のお作法）、選べるもの、近くの参拝客、すんだお作法を、文章で返します。',
+  'mcp.act': '下の札のボタンを 1 回押して、お参りを 1 つ進めます（歩く・おじぎ・水をかける・鈴を鳴らす・祈る・おみくじを引く など）。くり返すと、鳥居の一礼から記念写真まで進みます。次に押せるようになるまで待つので、10 秒ほどかかることがあります。お賽銭は画面の中の小銭で、本当のお金は動きません。',
+  'mcp.act.choice': '選ぶ所で、選ぶもの（お賽銭なら "5" など。「えらぶもの」に出た値）。ほかの所では要りません', 'mcp.act.wish': '絵馬に書く願いごと（40 字まで）。この端末の中だけに残ります', 'mcp.act.name': '絵馬に書く名前（12 字まで。なくても大丈夫）',
+  'mcp.visit': '境内の好きな所まで歩いて、そこのお作法をはじめます。', 'mcp.report': 'ここまでのお参りのまとめ（すんだお作法、おみくじの中身、絵馬、写真）を、文章で返します。頼んだ人に伝えるときに使います。',
+};

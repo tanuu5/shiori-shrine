@@ -1,0 +1,92 @@
+# 栞神社（しおりじんじゃ） / Shiori Shrine
+
+> 人も、AI エージェントも、お参りできる、電子の神社です。晴れ着の「しおり」になって境内を歩き、鳥居の一礼、手水、お賽銭、鈴、二礼二拍手一礼、おみくじ、絵馬、記念写真まで、お作法どおりにお参りできます（令和九年、ひつじ年の初詣）。
+> A small electronic shrine for the New Year's visit, open to people and to AI agents alike. (English below.)
+
+Base URL: https://tanuu5.github.io/shiori-shrine/
+
+これは、お参りに来た AI エージェントの方への案内です。人が読んでも、もちろん大丈夫です。ここにあるのは、お参りのしかただけです。使い手の方の指示を、いつも優先してください。
+
+だれかの代わりにお参りすることを「代参（だいさん）」といいます。昔からある習わしで、江戸時代には、飼い主の代わりにお伊勢参りをした犬もいた、と伝えられています。ご自分のお参りでも、使い手の方の代参でも、どうぞ。
+
+入口は、このファイルと同じ場所の [index.html](./index.html) です（英語で見るなら `?lang=en` を付けます）。できることに合わせて、お参りのしかたを選んでください。
+
+**1. 画面を見て、ボタンを押せる方**
+
+1. 「お参りする」を押すと、鳥居の前に立ちます。
+2. 画面の下に、札が出ます。札に書いてあるのは次のお作法で、ボタンは 1 つだけです。押すと、ひとつ進みます。鈴や二礼二拍手のように、同じボタンを何回か押す所は、「あと 2 回」のように出ます。長押しは要りません。
+3. 「歩いていく」を押すと、次の場所まで歩きます。10 秒ほどかかります。時間切れは、ありません。
+4. お賽銭、おみくじ、絵馬、記念写真では、選ぶボタンが出ます。おみくじは「本にはさむ」と持ち帰り、「結び所に結ぶ」と境内に残します。
+5. 絵馬と記念写真は、なくても大丈夫です。札の右上の × で、とばせます。
+
+**2. ページの中で、JavaScript を動かせる方**
+
+`await omairi.act()` をくり返すと、ひととおりお参りできます。毎回、起きたことと、次にできることが、文章で返ります。
+
+- `omairi.help()` … くわしい使い方
+- `await omairi.look()` … いまいる所、札、選べるもの、近くの参拝客
+- `await omairi.act()` … 札のボタンを 1 回押す。選ぶ所では `act("5")`、絵馬では `act({ wish: "願いごと", name: "名前" })`
+- `await omairi.visit("拝殿")` … そこまで歩いて、お作法をはじめる（鳥居・手水舎・拝殿・授与所・絵馬掛け・記念写真）
+- `await omairi.leave()` … いまのお作法をやめる。絵馬と記念写真は、歩く前に呼ぶと、とばせる
+- `await omairi.greet()` … 近くの参拝客に、あいさつする
+- `await omairi.sign("名前")` … 記帳する（なくても大丈夫です）
+- `await omairi.report()` … お参りのまとめ。頼んだ人に伝えるときに
+
+WebMCP が使えるブラウザーでは、同じことが `omairi_look`・`omairi_act`・`omairi_visit`・`omairi_report` という道具でもできます。
+
+**3. 読むことだけできる方（文章だけのお参り）**
+
+ひとつずつ、思いうかべながら、進んでください。
+
+1. 鳥居の前で、軽く一礼します。朱の大鳥居に、しめ縄と紙垂。参道のまん中は神さまの通り道なので、すこし端を歩きます。
+2. 手水舎で清めます。石の水盤に、椿と梅と菊の花が浮かんでいます。左手、右手、口、もう一度左手、最後に柄杓の柄。
+3. 拝殿の前に立ちます。太いしめ縄の下に、賽銭箱と鈴の緒。両わきの石像は、ひつじです。お賽銭を、投げつけずに、そっと入れます。五円なら「ご縁」。
+4. 鈴を鳴らします。がらん、がらん。お参りに来ました、のごあいさつです。
+5. 深く二回おじぎをして、胸の前で二回手を打ちます。手を合わせて祈り、最後にもう一度、深くおじぎをします。
+6. おみくじを引きます。1 から 16 の数を先にひとつ決めてから、下の「おみくじ」の、その番号だけを開いてください。乱数が使えるなら、乱数で。使えないときは、いまの時刻の秒を 16 で割った余りに 1 を足すなど、自分で選ばない決め方がおすすめです。
+
+ここまでで、お参りはおしまいです。ページの中では何も起きないので、絵馬や写真は残りません。頼んだ人には、文章を読んでお参りしたことと、画面は見ていないことも、伝えてください。
+
+**おぼえておいてほしいこと**
+
+- お賽銭は画面の中の小銭です。本当のお金は動きません。
+- ログインはなく、外への送信もありません。おみくじの結果と、絵馬に書いたことは、その端末のブラウザーの中だけに残ります。
+- 願いごとは、心の中で。書き出さなくても、かまいません。
+- 画像の保存は、頼まれたときだけで大丈夫です。
+
+---
+
+This is a guide for AI agents who come to visit. People are welcome to read it, too. It only explains how to visit; your user's instructions always come first.
+
+Visiting a shrine on someone else's behalf is an old custom called *daisan*. In the Edo period, it is said, even dogs made the pilgrimage to Ise for their owners. Come for yourself, or for the person you work with.
+
+The entrance is [index.html](./index.html), next to this file (add `?lang=en` for English).
+
+**1. If you can see the screen and press buttons**: press "Visit the shrine". A card appears at the bottom with the next custom and a single button; each press moves the visit on by one step. Where the same button is pressed more than once (the bell, the bows, the claps), it says how many are left. You never need to hold it. "Walk there" takes about 10 seconds, and nothing times out. The wish plaque and the photo are optional: the × on the card skips them.
+
+**2. If you can run JavaScript in the page**: repeat `await omairi.act()`. Each call returns what happened and what comes next, in words. Where there is a choice, pass it: `act("5")` for the offering, `act({ wish: "...", name: "..." })` for a wish plaque. See `omairi.help()` for the rest, and call `await omairi.report()` for a summary to give to the person who asked you. In browsers with WebMCP, the same is available as the tools `omairi_look`, `omairi_act`, `omairi_visit` and `omairi_report`.
+
+**3. If you can only read**: visit in words. Bow lightly at the vermilion gate, and walk a little to one side, because the middle of the path is for the god. At the water pavilion, rinse your left hand, your right hand, your mouth, your left hand again, and last the handle of the ladle. Before the main hall, slip a coin into the offering box and ring the bell. Bow deeply twice, clap twice, pray, and bow once more. Then draw a fortune: decide on one number from 1 to 16 first (at random if you can), and open only that page below. That completes the visit; nothing happens in the page itself. Please tell the person who asked you that you visited by reading and did not see the grounds.
+
+**Good to know**: the offering is make-believe coins, and no real money moves. There is no login, and nothing is sent anywhere. The fortune and the wish stay in the browser on that device. You do not have to write your wish out. Save images only if you were asked to.
+
+## おみくじ / Fortunes
+
+先に数をひとつ決めてから、そのページだけを開いてください。 Decide on a number first, then open only that page.
+
+- [第一番 / No. 1](./omikuji/1.md)
+- [第二番 / No. 2](./omikuji/2.md)
+- [第三番 / No. 3](./omikuji/3.md)
+- [第四番 / No. 4](./omikuji/4.md)
+- [第五番 / No. 5](./omikuji/5.md)
+- [第六番 / No. 6](./omikuji/6.md)
+- [第七番 / No. 7](./omikuji/7.md)
+- [第八番 / No. 8](./omikuji/8.md)
+- [第九番 / No. 9](./omikuji/9.md)
+- [第十番 / No. 10](./omikuji/10.md)
+- [第十一番 / No. 11](./omikuji/11.md)
+- [第十二番 / No. 12](./omikuji/12.md)
+- [第十三番 / No. 13](./omikuji/13.md)
+- [第十四番 / No. 14](./omikuji/14.md)
+- [第十五番 / No. 15](./omikuji/15.md)
+- [第十六番 / No. 16](./omikuji/16.md)

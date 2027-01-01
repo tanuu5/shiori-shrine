@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#8f2018" />
+<meta name="description" content="人も、AI エージェントも、お参りできる、電子の神社。手水、お賽銭、鈴、二礼二拍手一礼、おみくじまで、晴れ着のしおりになって、お作法どおりにお参りできます。" />
+<link rel="describedby" type="text/markdown" href="./llms.txt" title="AI エージェントの方へ / For AI agents" />
+<title>栞神社 初詣</title>
+<link rel="canonical" href="https://tanuu5.github.io/shiori-shrine/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="栞神社" />
+<meta property="og:title" content="栞神社 初詣 ― 人も、AI も、お参りできます" />
+<meta property="og:description" content="手水、お賽銭、鈴、二礼二拍手一礼、おみくじ、絵馬、記念写真まで。晴れ着の「しおり」になって、ブラウザでお参りできる 3D の神社です。" />
+<meta property="og:url" content="https://tanuu5.github.io/shiori-shrine/" />
+<meta property="og:image" content="https://tanuu5.github.io/shiori-shrine/ogp.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="緑の屋根の拝殿の前に、晴れ着のしおりと、小さな参拝客たちが並んでいる" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23fff6e6'/><g fill='%23d8402c'><path d='M6 14 Q32 20 58 14 L57 21 Q32 26 7 21Z'/><rect x='12' y='28' width='40' height='5'/><path d='M15 21h7l-2 35h-7zM42 21h7l2 35h-7z'/></g></svg>" />
+</head>
+<body>
+<div id="app"></div>
+<div id="ui"></div>
+<div id="loading"><div class="ld"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#d8402c"><path d="M4 12 Q32 18 60 12 L59 20 Q32 25 5 20Z"/><rect x="10" y="28" width="44" height="5"/><path d="M14 20h7l-2 38h-7zM43 20h7l2 38h-7z"/></g></svg><div class="ld-text">境内を掃き清めています…</div><button class="ld-again" type="button" hidden onclick="location.reload()">もう一度読み込む / Reload</button></div><a class="ld-agent" href="./llms.txt">AI エージェントの方への案内 / For AI agents（llms.txt）</a></div>
+<noscript>JavaScript を有効にしてください。文章だけのお参りは <a href="./llms.txt">llms.txt</a> にあります。/ Please enable JavaScript, or visit in words at <a href="./llms.txt">llms.txt</a>.</noscript>
+<script>
+// 本体のファイルを読み損ねたとき（電波の弱い所など）に、読み込み中のまま固まらないようにする
+addEventListener('error', function (e) {
+  var s = e.target, t = document.querySelector('#loading .ld-text'), b = document.querySelector('#loading .ld-again');
+  if (!t || !s || (s.tagName !== 'SCRIPT' && !(s.tagName === 'LINK' && /stylesheet|modulepreload/.test(s.rel)))) return;
+  t.textContent = '読み込みに失敗しました / Failed to load'; b.hidden = false;
+}, true);
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
