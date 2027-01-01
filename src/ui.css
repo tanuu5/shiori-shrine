@@ -21,6 +21,8 @@ html, body, button { touch-action: manipulation; }
 
 #loading { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; transition: opacity 0.5s; }
 #loading.done { opacity: 0; pointer-events: none; }
+/* コマが来ないあいだ（裏にある画面。main.js）は、動きを止めて、出し終わった姿にしておく */
+.no-frames *, .no-frames *::before, .no-frames *::after { transition: none !important; animation: none !important; }
 
 /* 撮影ツールは CSS のアニメーションを止められず、途中の色で写るので、選択の色の切り替えにはアニメーションを付けない */
 .gp-focus { outline-offset: 3px; }

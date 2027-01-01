@@ -144,7 +144,11 @@ try {
     const sec = Math.min(2, gone), n = Math.min(Math.ceil(sec / 0.04), room); for (let k = 0; k < n; k++) tick(Math.min(0.05, sec / n)); return 0.05;
   };
   let drawn = last;   // 前に描いた時刻
+  // 画面が裏にあるあいだ（AI エージェントのブラウザーなど）は、コマが来ない。そのあいだは、ふわっと出る・消える動きを止めておく（.no-frames）。
+  // 止めないと、スクリーンショットのためだけに来た 1 コマに、出かけの（透けた）札や、消えかけの読み込み画面が写る
+  let seen = performance.now(), flow = 0; const root = document.documentElement;   // seen：最後にコマが来た時刻、flow：続けて来た数
   const frame = (now) => {
+    const t = performance.now(); flow = t - seen < 250 ? flow + 1 : 0; seen = t; if (flow > 4) root.classList.remove('no-frames');
     if (started) {
       const dt = dev?.paused ? 0.016 : go(now);
       renderer.adapt((now - drawn) / 1000, game.covered); drawn = now;
@@ -155,7 +159,7 @@ try {
     requestAnimationFrame(frame);
   };
   // 裏に回って、コマがまったく来ないときも、動いている途中の分（歩く・お作法）だけは進める。押すのを待っているあいだは、何もしない
-  setInterval(() => { const now = performance.now(); if (!started || dev?.paused || now - last < 900 || !game.busy) return;
+  setInterval(() => { const now = performance.now(); if (now - seen > 900) root.classList.add('no-frames'); if (!started || dev?.paused || now - last < 900 || !game.busy) return;
     if (document.hidden) { for (let k = 0; k < 600 && game.busy; k++) step(1 / 30); last = now; } else { slow = Math.max(slow, 1); go(now); } }, 500);   // 隠れたタブでは、次に押す所まで、いっきに（20 秒分まで）
   requestAnimationFrame(frame);
   // 読み込み（game.init）が終わってから回し始め、最初の数コマを描いてから読み込み画面を消す
@@ -164,13 +168,15 @@ try {
     if (new URLSearchParams(location.search).has('perf')) import('../dev/perf.js').then((m) => m.installPerf({ game, renderer, audio }));   // 実機の重さを測る
     started = true;
     last = performance.now();
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    let open = false; const show = () => {
+      if (open) return; open = true;
       const m = renderer.measure(); if (m) console.info('画質（自動）：', JSON.stringify(m));   // 端末の力を測って、描く細かさを決める（読み込み画面のうしろで、1 秒ほど）
-      last = drawn = performance.now();
+      last = drawn = seen = performance.now();
       loading.classList.add('done');
       // 読み込み画面が消えきってから「準備完了」にする（撮影ツールは ready を合図に撮り始めるので）
       setTimeout(() => { loading.remove(); dev?.markReady(); }, 600);
-    }));
+    };
+    requestAnimationFrame(() => requestAnimationFrame(show)); setTimeout(show, 1500);   // コマが来ないとき（裏にある画面）も、時計で片づける
   }).catch((e) => {
     loading.querySelector('.ld-text').textContent = t('boot.loadFailed'); loading.querySelector('.ld-again').hidden = false;
     console.error(e);
