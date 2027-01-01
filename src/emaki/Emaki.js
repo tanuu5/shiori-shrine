@@ -96,14 +96,14 @@ const report = () => reportText({ visitor: V.visitor, done: V.done, coin: coinNa
 /** 場面の札を、押す。v：選んだもの（絵馬は { text, name }） */
 async function press(v, focus = false) {
   const s = FLOW[V.at]; V.tell = []; const n = s.after?.(v) ?? 1;
-  if (s.id === 'photo') { const i = await load('photo'); V.shot = i ? framed(i) : null; }
+  if (s.id === 'photo') V.shot = load('photo').then((i) => i && framed(i));   // 写真も、待たずに次へ。絵が届いたら、ふちを付けて出す
   V.at = Math.min(LAST, V.at + n); await draw(focus); return s;
 }
 
 async function click(b) {
   const v = b.dataset.v, s = FLOW[V.at]; if (!v) return;
   if (v === 'report.copy') { const ok = await copyText(report(), root.querySelector('.words')); b.textContent = t(ok ? 'agent.copied' : 'agent.copyFail'); return; }
-  if (v === 'photo.save') { if (V.shot) savePicture(V.shot, 'shiori-shrine.png', t('game.title')); return; }
+  if (v === 'photo.save') { const c = await V.shot; if (c) savePicture(c, 'shiori-shrine.png', t('game.title')); return; }
   if (v === 'again') { Object.assign(V, { at: 0, done: {}, coin: '', n: 0, tied: false, ema: null, draft: { text: '', name: '' }, tell: [], shot: null }); await draw(true); scrollTo({ top: 0 }); return; }
   if (v === 'ema.write') { const a = root.querySelector('textarea'), text = a.value.trim(); if (!text) { a.focus(); return; } await press({ text, name: root.querySelector('input').value.trim() }, true); return; }
   await press(v, true); if (innerWidth < 900) root.querySelector('figure').scrollIntoView({ block: 'start' }); void s;
@@ -153,5 +153,6 @@ export async function startEmaki({ loading, forced = false }) {
   root.addEventListener('click', (e) => { const b = e.target.closest('.controls button'); if (b) click(b); });
   root.querySelector('.lang').addEventListener('click', () => { settings.lang = getLang() === 'en' ? 'ja' : 'en'; saveSettings(); setLang(settings.lang); });
   root.addEventListener('input', (e) => { if (e.target.matches('textarea')) V.draft.text = e.target.value; else if (e.target.matches('input')) V.draft.name = e.target.value; });
-  onLangChange(() => draw()); document.body.classList.add('emaki'); document.body.append(root); await draw(); loading?.remove(); offer();
+  onLangChange(() => draw()); document.body.classList.add('emaki'); document.body.append(root);
+  const first = draw(); loading?.remove(); offer(); await first;   // 文とボタンは、もう出ている。絵が届くのを待たずに、読み込み画面を片づける（回線の遅い所で、ボタンが押せない時間を作らない）
 }
